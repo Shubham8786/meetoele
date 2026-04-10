@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #0A0A0A;
+  --color-foreground: #FFFFFF;
+  --color-primary: #00BFFF;
+  --color-accent: #00E5FF;
+  --color-glass: rgba(255, 255, 255, 0.05);
+  
+  --shadow-neon: 0 0 15px rgba(0, 191, 255, 0.5);
+  --shadow-neon-strong: 0 0 25px rgba(0, 191, 255, 0.8);
+  
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  
+  @keyframes glow {
+    from {
+      box-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+    }
+    to {
+      box-shadow: 0 0 20px rgba(0, 191, 255, 0.7);
+    }
+  }
+}
+
+:root {
+  --background: #0A0A0A;
+  --foreground: #FFFFFF;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  scroll-behavior: smooth;
+}
+
+/* Custom Utilities */
+.glass {
+  background: var(--color-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #00BFFF, #00E5FF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-hover:hover {
+  box-shadow: var(--shadow-neon);
+  border-color: var(--color-primary);
+}
