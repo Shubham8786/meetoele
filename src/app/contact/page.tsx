@@ -131,7 +131,7 @@ export default function ContactPage() {
                             "w-full bg-white/5 border rounded-xl px-4 py-3 outline-none transition-all focus:bg-white/[0.08]",
                             errors.phone ? "border-red-500/50" : "border-white/10 focus:border-primary/50"
                           )}
-                          placeholder="+91 98765 43210"
+                          placeholder="+91 80556 30056"
                         />
                         {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>}
                       </div>
@@ -182,8 +182,8 @@ export default function ContactPage() {
                     <div>
                       <div className="text-xs font-bold uppercase tracking-widest text-foreground/40 mb-1">Location</div>
                       <p className="text-foreground/80 leading-relaxed">
-                        123 Energy Square, Cyber City,<br />
-                        New Delhi, India 110001
+                        1, Nanded Balaji Nagar, Near Hanuman Mandir,<br />
+                        Taroda BK, Nanded, Maharashtra 431605
                       </p>
                     </div>
                   </div>
@@ -194,7 +194,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <div className="text-xs font-bold uppercase tracking-widest text-foreground/40 mb-1">Phone</div>
-                      <p className="text-foreground/80 font-bold">+91 98765 43210</p>
+                      <p className="text-foreground/80 font-bold">+91 80556 30056</p>
                       <p className="text-xs text-foreground/40">Mon-Sat: 9am - 7pm</p>
                     </div>
                   </div>

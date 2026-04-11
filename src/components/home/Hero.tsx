@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Zap, ArrowRight } from 'lucide-react'
+import { Zap, ArrowRight, ShieldCheck } from 'lucide-react'
 
 export default function Hero() {
   return (
@@ -21,31 +21,52 @@ export default function Hero() {
         {/* Animated Accent Glows */}
         <div className="absolute top-1/4 -left-20 w-96 h-96 bg-primary/20 rounded-full blur-[120px] animate-pulse" />
         <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-accent/10 rounded-full blur-[120px] animate-pulse delay-700" />
+        
+        {/* Floating background elements */}
+        <div className="absolute inset-0 bg-[url('/images/grid-pattern.svg')] bg-[length:50px_50px] opacity-10" />
       </div>
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-4xl">
           {/* Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center space-x-2 px-3 py-1 rounded-full glass border-white/10 mb-8"
+            className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full glass border-white/10 mb-8"
           >
-            <Zap className="text-primary w-4 h-4 fill-current" />
-            <span className="text-xs font-bold uppercase tracking-widest text-primary">Certified Expert Solutions</span>
+            <div className="relative flex h-3 w-3">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+            </div>
+            <span className="text-xs font-bold uppercase tracking-widest text-primary">System Online</span>
           </motion.div>
 
-          {/* Title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold font-poppins leading-[1.1] mb-8"
-          >
-            Powering <span className="text-gradient">Smart</span> <br />
-            Electrical Solutions
-          </motion.h1>
+          {/* Title and Floating Badges */}
+          <div className="relative">
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="text-5xl md:text-7xl lg:text-8xl font-bold font-poppins leading-[1.1] mb-8 relative z-10"
+            >
+              Powering <span className="text-gradient">Smart</span> <br />
+              Electrical Solutions
+            </motion.h1>
+
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
+              className="hidden lg:flex absolute -right-20 top-20 glass px-4 py-3 rounded-xl border-accent/20 items-center gap-3 shadow-neon-accent"
+            >
+              <ShieldCheck className="text-accent w-6 h-6" />
+              <div>
+                <div className="text-[10px] uppercase tracking-wider text-foreground/50 font-bold">Security</div>
+                <div className="text-sm font-bold">ISO Certified</div>
+              </div>
+            </motion.div>
+          </div>
 
           {/* Subtext */}
           <motion.p
@@ -62,13 +83,13 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center gap-6"
+            className="flex flex-col sm:flex-row items-center gap-6 relative z-10"
           >
-            <button className="w-full sm:w-auto px-8 py-4 bg-primary text-background font-bold rounded-lg shadow-neon hover:shadow-neon-strong hover:scale-105 transition-all duration-300 flex items-center justify-center space-x-3 group">
+            <button className="btn-scan w-full sm:w-auto px-8 py-4 bg-primary text-background font-bold rounded-lg shadow-neon hover:shadow-neon-strong transition-all duration-300 flex items-center justify-center space-x-3 group">
               <span>Get Free Quote</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </button>
-            <button className="w-full sm:w-auto px-8 py-4 glass text-white font-bold rounded-lg hover:bg-white/10 transition-all duration-300">
+            <button className="w-full sm:w-auto px-8 py-4 glass text-white font-bold rounded-lg hover:bg-white/10 glow-hover transition-all duration-300">
               Our Services
             </button>
           </motion.div>

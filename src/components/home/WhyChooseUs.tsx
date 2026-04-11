@@ -36,6 +36,20 @@ const features = [
   },
 ]
 
+const containerVariants = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.15,
+    },
+  },
+}
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+}
+
 export default function WhyChooseUs() {
   return (
     <section className="py-24 bg-background relative overflow-hidden">
@@ -56,15 +70,32 @@ export default function WhyChooseUs() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-100px" }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative"
+        >
+          {/* Animated Circuit Lines (Visual only, hidden on mobile) */}
+          <svg className="absolute inset-0 w-full h-full pointer-events-none hidden lg:block opacity-30 z-0" style={{ minHeight: '600px' }}>
+            <motion.path 
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+              d="M 150 100 L 300 100 L 350 150 L 500 150 M 600 200 L 700 200 L 750 250 L 900 250" 
+              fill="transparent" 
+              stroke="var(--color-primary)" 
+              strokeWidth="2" 
+              strokeDasharray="4 4"
+            />
+          </svg>
+
+          {features.map((feature) => (
             <motion.div
               key={feature.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="group p-8 rounded-2xl glass border-white/5 hover:border-primary/30 transition-all duration-300 hover:bg-white/[0.02]"
+              variants={itemVariants}
+              className="group relative p-8 rounded-2xl glass border-white/5 hover:border-primary/30 transition-all duration-300 hover:bg-white/[0.02] z-10"
             >
               <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 group-hover:bg-primary group-hover:text-background transition-all duration-300">
                 <feature.icon size={24} />
@@ -75,7 +106,7 @@ export default function WhyChooseUs() {
               </p>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

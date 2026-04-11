@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #0A0A0A;
+  --color-background: #050510;
   --color-foreground: #FFFFFF;
   --color-primary: #00BFFF;
-  --color-accent: #00E5FF;
-  --color-glass: rgba(255, 255, 255, 0.05);
+  --color-accent: #7B2CBF;
+  --color-glass: rgba(255, 255, 255, 0.03);
   
   --shadow-neon: 0 0 15px rgba(0, 191, 255, 0.5);
   --shadow-neon-strong: 0 0 25px rgba(0, 191, 255, 0.8);
+  --shadow-neon-accent: 0 0 20px rgba(123, 44, 191, 0.6);
   
   --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 8s linear infinite;
   
   @keyframes glow {
     from {
@@ -23,12 +25,14 @@
 }
 
 :root {
-  --background: #0A0A0A;
+  --background: #050510;
   --foreground: #FFFFFF;
 }
 
 body {
   background-color: var(--background);
+  background-image: radial-gradient(circle at center, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: var(--foreground);
   scroll-behavior: smooth;
 }
@@ -36,18 +40,46 @@ body {
 /* Custom Utilities */
 .glass {
   background: var(--color-glass);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .text-gradient {
-  background: linear-gradient(to right, #00BFFF, #00E5FF);
+  background: linear-gradient(135deg, #00BFFF 0%, #7B2CBF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: textHues 5s linear infinite;
+}
+
+@keyframes textHues {
+  from { background-position: 0% center; }
+  to { background-position: 200% center; }
 }
 
 .glow-hover:hover {
   box-shadow: var(--shadow-neon);
   border-color: var(--color-primary);
+}
+
+/* Dynamic button scanning line effect */
+.btn-scan {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-scan::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: all 0.5s ease-in-out;
+}
+
+.btn-scan:hover::after {
+  left: 100%;
 }

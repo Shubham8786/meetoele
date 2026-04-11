@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Zap, Phone, Mail, MapPin, Facebook, Instagram, Globe, Linkedin } from 'lucide-react'
+import { Zap, Phone, Mail, MapPin, Globe } from 'lucide-react'
 
 const footerLinks = {
   company: [
@@ -35,7 +35,7 @@ export default function Footer() {
               Providing innovative, reliable, and energy-efficient electrical solutions for a smarter tomorrow. Expert services for industrial, commercial, and residential clients.
             </p>
             <div className="flex items-center space-x-4">
-              {[Facebook, Instagram, Globe, Linkedin].map((Icon, i) => (
+              {[Globe].map((Icon, i) => (
                 <a
                   key={i}
                   href="#"
@@ -81,11 +81,11 @@ export default function Footer() {
             <ul className="space-y-5">
               <li className="flex items-start space-x-3 group">
                 <MapPin className="text-primary mt-1 flex-shrink-0" size={18} />
-                <span className="text-foreground/60 text-sm">123 Energy Square, Cyber City, India</span>
+                <span className="text-foreground/60 text-sm">1, Nanded Balaji Nagar, Near Hanuman Mandir, Taroda BK, Nanded, Maharashtra 431605</span>
               </li>
               <li className="flex items-center space-x-3 group">
                 <Phone className="text-primary flex-shrink-0" size={18} />
-                <span className="text-foreground/60 text-sm font-medium group-hover:text-primary transition-colors">+91 98765 43210</span>
+                <span className="text-foreground/60 text-sm font-medium group-hover:text-primary transition-colors">+91 80556 30056</span>
               </li>
               <li className="flex items-center space-x-3 group">
                 <Mail className="text-primary flex-shrink-0" size={18} />
