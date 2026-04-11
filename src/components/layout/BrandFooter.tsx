@@ -1,59 +1,83 @@
 import Link from 'next/link'
-import { Zap, Phone, Mail, MapPin, Globe } from 'lucide-react'
+import { Zap, Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
 
 const footerLinks = {
   company: [
     { name: 'About Us', href: '/about' },
-    { name: 'Projects', href: '/projects' },
-    { name: 'Careers', href: '#' },
-    { name: 'Blog', href: '#' },
+    { name: 'Manufacturing', href: '/manufacturing' },
+    { name: 'Director Profile', href: '/director' },
+    { name: 'Admin Panel', href: '/admin' },
+    { name: 'Contact', href: '/contact' },
   ],
   services: [
     { name: 'Electrical Installation', href: '/services' },
-    { name: 'Maintenance & Repair', href: '/services' },
-    { name: 'Smart IoT Systems', href: '/services' },
-    { name: 'Energy Solutions', href: '/services' },
+    { name: 'Maintenance & AMC', href: '/services' },
+    { name: 'IoT Smart Automation', href: '/services' },
+    { name: 'Solar Installation', href: '/services' },
+  ],
+  products: [
+    { name: 'BLDC Fans', href: '/products' },
+    { name: 'BLDC Coolers', href: '/products' },
+    { name: 'Solar Air Conditioners', href: '/products' },
+    { name: 'Solar Fans & Inverters', href: '/products' },
   ],
 }
 
 export default function Footer() {
   return (
-    <footer className="bg-background border-t border-white/10 pt-20 pb-10">
+    <footer style={{ backgroundColor: '#060F1E', color: '#94A3B8' }} className="pt-20 pb-10 border-t border-white/5">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
-          <div className="space-y-6">
-            <Link href="/" className="flex items-center space-x-2 group">
-              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center shadow-neon">
-                <Zap className="text-background w-5 h-5 fill-current" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
+
+          {/* Brand — 2 cols */}
+          <div className="lg:col-span-2 space-y-5">
+            <Link href="/" className="flex items-center gap-2.5 group">
+              <div className="w-10 h-10 bg-[#0077CC] rounded-lg flex items-center justify-center shadow-md">
+                <Zap className="text-white w-5 h-5 fill-current" />
               </div>
-              <span className="text-lg font-bold font-poppins tracking-tight uppercase">
-                Meeto<span className="text-primary">Electric</span>
-              </span>
+              <div>
+                <span className="text-lg font-bold font-poppins text-white tracking-tight leading-none block">
+                  Meeto<span className="text-[#0077CC]">Electric</span>
+                </span>
+                <span className="text-[9px] font-semibold uppercase tracking-[0.15em] text-white/40">
+                  Solution Pvt. Ltd.
+                </span>
+              </div>
             </Link>
-            <p className="text-foreground/60 leading-relaxed text-sm">
-              Providing innovative, reliable, and energy-efficient electrical solutions for a smarter tomorrow. Expert services for industrial, commercial, and residential clients.
+
+            <p className="text-sm leading-relaxed text-white/50">
+              Powering the future with smart, energy-efficient BLDC appliances, solar products, and intelligent IoT electrical systems across India.
             </p>
-            <div className="flex items-center space-x-4">
-              {[Globe].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 rounded-full glass flex items-center justify-center text-foreground/60 hover:text-primary hover:border-primary transition-all duration-300"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
+
+            <div className="text-xs text-white/30 space-y-1">
+              <p>CIN: U27501PN2026PTC251189</p>
+            </div>
+
+            <div className="flex gap-3">
+              <a
+                href="https://wa.me/918055630056"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-lg bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/20 transition-colors"
+              >
+                <MessageCircle size={16} />
+              </a>
+              <a
+                href="mailto:meetoelectricsolution@gmail.com"
+                className="w-9 h-9 rounded-lg bg-[#0077CC]/10 border border-[#0077CC]/20 flex items-center justify-center text-[#0077CC] hover:bg-[#0077CC]/20 transition-colors"
+              >
+                <Mail size={16} />
+              </a>
             </div>
           </div>
 
-          {/* Links */}
+          {/* Quick Links */}
           <div>
-            <h4 className="text-white font-bold mb-6 font-poppins uppercase tracking-wider text-sm">Quick Links</h4>
-            <ul className="space-y-4">
+            <h4 className="text-white font-bold mb-5 font-poppins uppercase tracking-wider text-xs">Company</h4>
+            <ul className="space-y-3">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-foreground/60 hover:text-primary transition-colors text-sm">
+                  <Link href={link.href} className="text-sm text-white/50 hover:text-[#0077CC] transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -63,11 +87,11 @@ export default function Footer() {
 
           {/* Services */}
           <div>
-            <h4 className="text-white font-bold mb-6 font-poppins uppercase tracking-wider text-sm">Our Services</h4>
-            <ul className="space-y-4">
+            <h4 className="text-white font-bold mb-5 font-poppins uppercase tracking-wider text-xs">Services</h4>
+            <ul className="space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
-                  <Link href={link.href} className="text-foreground/60 hover:text-primary transition-colors text-sm">
+                  <Link href={link.href} className="text-sm text-white/50 hover:text-[#22C55E] transition-colors">
                     {link.name}
                   </Link>
                 </li>
@@ -77,30 +101,37 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-white font-bold mb-6 font-poppins uppercase tracking-wider text-sm">Get in Touch</h4>
-            <ul className="space-y-5">
-              <li className="flex items-start space-x-3 group">
-                <MapPin className="text-primary mt-1 flex-shrink-0" size={18} />
-                <span className="text-foreground/60 text-sm">1, Nanded Balaji Nagar, Near Hanuman Mandir, Taroda BK, Nanded, Maharashtra 431605</span>
+            <h4 className="text-white font-bold mb-5 font-poppins uppercase tracking-wider text-xs">Contact</h4>
+            <ul className="space-y-4">
+              <li className="flex items-start gap-3">
+                <MapPin className="text-[#0077CC] mt-0.5 flex-shrink-0" size={15} />
+                <span className="text-xs text-white/50 leading-relaxed">
+                  1, Nanded Balaji Nagar, Near Hanuman Mandir,<br />
+                  Taroda BK, Nanded, Maharashtra 431605
+                </span>
               </li>
-              <li className="flex items-center space-x-3 group">
-                <Phone className="text-primary flex-shrink-0" size={18} />
-                <span className="text-foreground/60 text-sm font-medium group-hover:text-primary transition-colors">+91 80556 30056</span>
+              <li className="flex items-center gap-3">
+                <Phone className="text-[#0077CC] flex-shrink-0" size={15} />
+                <div className="space-y-1">
+                  <a href="tel:8788090789" className="text-xs text-white/50 hover:text-[#0077CC] transition-colors block">+91 87880 90789</a>
+                  <a href="tel:8055630056" className="text-xs text-white/50 hover:text-[#0077CC] transition-colors block">+91 80556 30056</a>
+                </div>
               </li>
-              <li className="flex items-center space-x-3 group">
-                <Mail className="text-primary flex-shrink-0" size={18} />
-                <span className="text-foreground/60 text-sm group-hover:text-primary transition-colors">info@meeto-electric.com</span>
+              <li className="flex items-center gap-3">
+                <Mail className="text-[#0077CC] flex-shrink-0" size={15} />
+                <a href="mailto:meetoelectricsolution@gmail.com" className="text-xs text-white/50 hover:text-[#0077CC] transition-colors break-all">
+                  meetoelectricsolution@gmail.com
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs font-medium text-foreground/40">
-          <p>© {new Date().getFullYear()} Meeto Electric Solution Private Limited. All Rights Reserved.</p>
-          <div className="flex items-center space-x-6">
-            <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-primary transition-colors">Cookie Policy</a>
+        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/30">
+          <p>© {new Date().getFullYear()} Meeto Electric Solution Pvt. Ltd. All Rights Reserved.</p>
+          <div className="flex items-center gap-6">
+            <a href="#" className="hover:text-[#0077CC] transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-[#0077CC] transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>
