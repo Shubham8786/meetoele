@@ -40,7 +40,55 @@ const services = [
   },
 ]
 
-function ServiceCard({ service, index }: { service: typeof services[0], index: number }) {
+export default function ServicesOverview() {
+  return (
+    <section className="py-32 relative overflow-hidden">
+      {/* Background patterns */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-[0.03] pointer-events-none" 
+        style={{ backgroundImage: 'radial-gradient(circle, var(--accent) 1px, transparent 1px)', backgroundSize: '40px 40px' }} 
+      />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="flex flex-col mb-20">
+          <p className="section-label">Capabilities</p>
+          <h2 className="text-4xl md:text-6xl font-black font-poppins tracking-tighter" style={{ color: 'var(--foreground)' }}>
+            Complete Electrical &<br />
+            <span className="text-gradient underline decoration-primary/20 decoration-8 underline-offset-8">Solar Solutions.</span>
+          </h2>
+        </div>
+
+        <div className="bento-grid">
+          {/* Main Service - Large */}
+          <div className="md:col-span-2 md:row-span-2">
+            <ServiceCard service={services[0]} index={0} className="h-full" />
+          </div>
+
+          {/* Secondary Services */}
+          <div className="md:col-span-2 md:row-span-1">
+            <ServiceCard service={services[3]} index={1} />
+          </div>
+
+          <div className="md:col-span-1 md:row-span-1">
+            <ServiceCard service={services[1]} index={2} />
+          </div>
+
+          <div className="md:col-span-1 md:row-span-1">
+            <ServiceCard service={services[2]} index={3} />
+          </div>
+        </div>
+
+        <div className="mt-16 flex justify-center">
+          <Link href="/services" className="btn-nextgen-outline group">
+            Discover Full Capabilities 
+            <ArrowRight size={18} className="group-hover:translate-x-2 transition-transform" />
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function ServiceCard({ service, index, className }: { service: typeof services[0], index: number, className?: string }) {
   const [mouse, setMouse] = useState({ x: 0, y: 0 })
   const Icon = service.icon
 
@@ -54,67 +102,50 @@ function ServiceCard({ service, index }: { service: typeof services[0], index: n
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.12, duration: 0.55 }}
+      transition={{ delay: index * 0.1, duration: 0.6 }}
       onMouseMove={onMove}
-      className="card group relative p-8 bg-white overflow-hidden flex flex-col"
+      className={cn(
+        "glass-card group relative overflow-hidden flex flex-col border-white/5",
+        className
+      )}
     >
-      {/* Spotlight */}
+      {/* Dynamic Glow */}
       <div
-        className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: `radial-gradient(350px circle at ${mouse.x}px ${mouse.y}px, ${service.color}18, transparent 60%)` }}
+        className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+        style={{ background: `radial-gradient(600px circle at ${mouse.x}px ${mouse.y}px, ${service.color}15, transparent 40%)` }}
       />
 
       <div
-        className="w-14 h-14 rounded-xl flex items-center justify-center mb-6 transition-transform duration-300 group-hover:scale-110"
+        className="w-16 h-16 rounded-2xl flex items-center justify-center mb-8 shadow-inner transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3"
         style={{ background: service.bg, color: service.color }}
       >
-        <Icon size={28} />
+        <Icon size={32} />
       </div>
 
-      <h3 className="text-xl font-bold font-poppins mb-3" style={{ color: '#0F172A' }}>{service.title}</h3>
-      <p className="text-sm leading-relaxed mb-6 flex-1" style={{ color: '#64748B' }}>{service.description}</p>
+      <div className="flex-1">
+        <h3 className="text-2xl font-black font-poppins tracking-tight mb-4" style={{ color: 'var(--foreground)' }}>
+          {service.title}
+        </h3>
+        <p className="text-sm leading-relaxed mb-8 opacity-60 font-medium">
+          {service.description}
+        </p>
 
-      <ul className="space-y-2 mb-6">
-        {service.features.map((f) => (
-          <li key={f} className="flex items-center gap-2 text-xs font-semibold" style={{ color: '#94A3B8' }}>
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: service.color }} />
-            {f}
-          </li>
-        ))}
-      </ul>
+        <div className="flex flex-wrap gap-2 mb-8">
+          {service.features.map((f) => (
+            <span key={f} className="px-3 py-1 rounded-full bg-border/30 text-[10px] font-black uppercase tracking-widest opacity-50">
+              {f}
+            </span>
+          ))}
+        </div>
+      </div>
 
       <Link
         href="/services"
-        className="flex items-center gap-2 text-sm font-bold transition-all"
+        className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.2em] transition-all group-hover:gap-4"
         style={{ color: service.color }}
       >
-        Learn More <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+        Explore <ArrowRight size={14} />
       </Link>
     </motion.div>
-  )
-}
-
-export default function ServicesOverview() {
-  return (
-    <section className="py-24" style={{ backgroundColor: 'var(--muted, #F1F5F9)' }}>
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-          <div className="max-w-2xl">
-            <p className="section-label">What We Do</p>
-            <h2 className="text-3xl md:text-4xl font-bold font-poppins" style={{ color: '#0F172A' }}>
-              Complete Electrical &amp;{' '}
-              <span className="text-gradient">Solar Solutions</span>
-            </h2>
-          </div>
-          <Link href="/services" className="flex items-center gap-2 text-sm font-bold text-[#0077CC] hover:gap-3 transition-all">
-            View All Services <ArrowRight size={16} />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((s, i) => <ServiceCard key={s.title} service={s} index={i} />)}
-        </div>
-      </div>
-    </section>
   )
 }

@@ -46,64 +46,52 @@ export default function Navbar() {
   }
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Top Info Bar */}
-      <div className="bg-[#0077CC] text-white text-xs py-1.5 px-6 hidden md:flex items-center justify-between">
-        <span className="opacity-80">Meeto Electric Solution Pvt. Ltd. | CIN: U27501PN2026PTC251189</span>
-        <div className="flex items-center gap-4">
-          <a href="tel:8788090789" className="flex items-center gap-1 hover:opacity-80 transition-opacity">
-            <Phone size={11} /> 8788090789
-          </a>
-          <span className="opacity-40">|</span>
-          <a href="tel:8055630056" className="flex items-center gap-1 hover:opacity-80 transition-opacity">
-            <Phone size={11} /> 8055630056
-          </a>
-        </div>
-      </div>
-
-      {/* Main Nav */}
+    <header className="fixed top-0 left-0 right-0 z-50 flex justify-center py-6 px-4 pointer-events-none">
+      {/* Floating Main Nav */}
       <nav
         className={cn(
-          'transition-all duration-300 border-b',
+          'transition-all duration-500 rounded-[2.5rem] pointer-events-auto',
           scrolled
-            ? 'bg-white/95 dark:bg-[#060F1E]/95 backdrop-blur-md shadow-sm border-[#E2E8F0] dark:border-white/10 py-3'
-            : 'bg-white dark:bg-[#060F1E] border-transparent py-4'
+            ? 'glass shadow-2xl border-white/10 py-3 px-8 w-full max-w-5xl'
+            : 'bg-transparent py-4 px-6 w-full max-w-6xl'
         )}
-        style={{ backgroundColor: scrolled ? 'rgba(255,255,255,0.95)' : 'var(--background)' }}
       >
-        <div className="container mx-auto px-6 flex items-center justify-between">
+        <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 bg-[#0077CC] rounded-lg flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
+          <Link href="/" className="flex items-center gap-3 group">
+            <motion.div 
+              whileHover={{ rotate: 180 }}
+              transition={{ type: 'spring', stiffness: 200 }}
+              className="w-10 h-10 bg-primary rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary/40 transition-shadow"
+            >
               <Zap className="text-white w-5 h-5 fill-current" />
-            </div>
-            <div>
-              <span className="text-lg font-bold font-poppins tracking-tight leading-none block" style={{ color: 'var(--foreground)' }}>
-                Meeto<span className="text-[#0077CC]">Electric</span>
+            </motion.div>
+            <div className="flex flex-col">
+              <span className="text-lg font-black font-poppins tracking-tighter leading-none block" style={{ color: 'var(--foreground)' }}>
+                MEETO<span className="text-primary italic">.</span>
               </span>
-              <span className="text-[9px] font-semibold uppercase tracking-[0.15em]" style={{ color: 'var(--muted-foreground, #64748B)' }}>
-                Solution Pvt. Ltd.
+              <span className="text-[8px] font-bold uppercase tracking-[0.3em] opacity-50" style={{ color: 'var(--foreground)' }}>
+                ELECTRIC SOLUTIONS
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 className={cn(
-                  'text-sm font-semibold transition-colors hover:text-[#0077CC] relative py-1',
-                  pathname === link.href ? 'text-[#0077CC]' : ''
+                  'text-[13px] font-bold uppercase tracking-wider transition-all hover:text-primary relative py-1',
+                  pathname === link.href ? 'text-primary' : 'text-foreground/70'
                 )}
-                style={{ color: pathname === link.href ? '#0077CC' : 'var(--foreground)' }}
               >
                 {link.name}
                 {pathname === link.href && (
                   <motion.div
                     layoutId="nav-underline"
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0077CC] rounded-full"
+                    className="absolute -bottom-1 left-0 right-0 h-[3px] bg-primary rounded-full shadow-[0_0_10px_rgba(0,119,204,0.5)]"
                   />
                 )}
               </Link>
@@ -111,80 +99,72 @@ export default function Navbar() {
           </div>
 
           {/* Actions */}
-          <div className="hidden md:flex items-center gap-3">
-            {/* Theme toggle */}
+          <div className="hidden md:flex items-center gap-4">
             <button
               onClick={toggleTheme}
-              className="w-9 h-9 rounded-lg border flex items-center justify-center transition-all hover:bg-[#F1F5F9]"
-              style={{ borderColor: 'var(--border, #E2E8F0)', color: 'var(--foreground)' }}
-              aria-label="Toggle theme"
+              className="w-10 h-10 rounded-2xl border border-border flex items-center justify-center transition-all hover:bg-muted active:scale-90"
+              style={{ color: 'var(--foreground)' }}
             >
-              {dark ? <Sun size={16} /> : <Moon size={16} />}
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <Link
               href="/contact"
-              className="btn-primary text-sm px-5 py-2.5"
+              className="btn-nextgen-primary text-xs py-2.5"
             >
               Get Free Quote
             </Link>
           </div>
 
           {/* Mobile Toggle */}
-          <div className="md:hidden flex items-center gap-2">
-            <button onClick={toggleTheme} className="p-2 rounded-lg" style={{ color: 'var(--foreground)' }}>
+          <div className="md:hidden flex items-center gap-3">
+            <button 
+              onClick={toggleTheme} 
+              className="w-9 h-9 flex items-center justify-center rounded-xl bg-muted/50" 
+              style={{ color: 'var(--foreground)' }}
+            >
               {dark ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <button
-              className="p-2 rounded-lg"
-              style={{ color: 'var(--foreground)' }}
+              className="w-9 h-9 flex items-center justify-center rounded-xl bg-primary text-white"
               onClick={() => setIsOpen(!isOpen)}
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Nav */}
+      {/* Mobile Nav Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-b overflow-hidden shadow-lg"
-            style={{ backgroundColor: 'var(--background)', borderColor: 'var(--border)' }}
+            initial={{ opacity: 0, scale: 0.95, y: -20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: -20 }}
+            className="fixed inset-x-4 top-24 z-40 md:hidden glass rounded-[2rem] p-6 shadow-2xl pointer-events-auto border-white/10"
           >
-            <div className="flex flex-col p-5 gap-3">
+            <div className="flex flex-col gap-4">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
                   onClick={() => setIsOpen(false)}
                   className={cn(
-                    'text-base font-semibold py-2 transition-colors',
-                    pathname === link.href ? 'text-[#0077CC]' : ''
+                    'text-lg font-black font-poppins text-center py-3 rounded-2xl transition-colors active:bg-primary/10',
+                    pathname === link.href ? 'text-primary bg-primary/5' : 'text-foreground/80'
                   )}
-                  style={{ color: pathname === link.href ? '#0077CC' : 'var(--foreground)' }}
                 >
                   {link.name}
                 </Link>
               ))}
-              <div className="pt-2 flex flex-col gap-2">
-                <a href="tel:8788090789" className="flex items-center gap-2 text-sm font-semibold text-[#0077CC]">
-                  <Phone size={14} /> 8788090789
-                </a>
-                <a href="tel:8055630056" className="flex items-center gap-2 text-sm font-semibold text-[#0077CC]">
-                  <Phone size={14} /> 8055630056
-                </a>
-                <Link
-                  href="/contact"
-                  onClick={() => setIsOpen(false)}
-                  className="btn-primary mt-2 text-center justify-center"
-                >
-                  Get Free Quote
-                </Link>
-              </div>
+              <div className="h-px bg-border my-2" />
+              <Link
+                href="/contact"
+                onClick={() => setIsOpen(false)}
+                className="btn-nextgen-primary py-4 text-center justify-center text-lg"
+              >
+                Get Free Quote
+              </Link>
             </div>
           </motion.div>
         )}
