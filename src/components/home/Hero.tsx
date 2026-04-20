@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { ArrowRight, Zap, Sun, Wind, ThumbsUp, CheckCircle } from 'lucide-react'
+import { ArrowRight, Zap, Sun, Wind, CheckCircle } from 'lucide-react'
 
 const highlights = [
   { label: 'BLDC Technology', icon: Wind, color: '#0077CC', badge: 'Save up to 65% electricity' },

@@ -1,8 +1,11 @@
+'use client'
+
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/BrandFooter'
 import PageHero from '@/components/layout/PageHero'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
-import { HardHat, Settings, Cpu, Sun, Shield, CheckCircle, ArrowRight, Phone, MessageCircle } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { HardHat, Settings, Cpu, Sun, Shield, CheckCircle, ArrowRight, Phone, MessageCircle, Zap } from 'lucide-react'
 import Link from 'next/link'
 
 const allServices = [
@@ -11,7 +14,6 @@ const allServices = [
     description: 'Specialized wiring, control panels, and infrastructure for industrial plants, commercial offices, and residential projects. Full compliance with IS/IEC safety standards.',
     icon: HardHat,
     color: '#0077CC',
-    bg: 'rgba(0,119,204,0.08)',
     features: ['High-voltage industrial wiring', 'Control panels & switchgear', 'Earthing & bonding systems', 'Load balancing solutions', 'Substation setup work'],
   },
   {
@@ -19,7 +21,6 @@ const allServices = [
     description: 'Annual Maintenance Contracts (AMC) with scheduled inspections, emergency response, and preventive care to ensure zero downtime on your electrical infrastructure.',
     icon: Settings,
     color: '#0EA5E9',
-    bg: 'rgba(14,165,233,0.08)',
     features: ['Scheduled preventive maintenance', '24/7 emergency fault response', 'UPS & battery system care', 'Annual safety audits', 'Priority client support'],
   },
   {
@@ -27,7 +28,6 @@ const allServices = [
     description: 'Transform your home or business with intelligent IoT-based monitoring, smart switching, and remote management — control your electrical systems from anywhere.',
     icon: Cpu,
     color: '#7C3AED',
-    bg: 'rgba(124,58,237,0.08)',
     features: ['Real-time energy monitoring', 'Smart lighting automation', 'Remote access & control', 'Energy consumption analytics', 'Automated fault alerts'],
   },
   {
@@ -35,7 +35,6 @@ const allServices = [
     description: 'Complete solar solution from site survey to commissioning — solar panels, inverters, solar AC, and solar fans for residential, commercial, and industrial clients.',
     icon: Sun,
     color: '#22C55E',
-    bg: 'rgba(34,197,94,0.08)',
     features: ['On-grid & off-grid systems', 'Solar AC and fan installation', 'Net metering registration', 'Government subsidy assistance', 'MNRE approved process'],
   },
 ]
@@ -43,14 +42,16 @@ const allServices = [
 const amcPlans = [
   {
     name: 'Basic AMC',
-    price: '₹2,999/year',
+    price: '₹2,999',
+    period: '/year',
     desc: 'For small homes & shops',
     features: ['2 service visits/year', 'Fault detection inspection', 'Email & phone support', 'Safety certificate'],
     color: '#0077CC',
   },
   {
     name: 'Standard AMC',
-    price: '₹7,999/year',
+    price: '₹7,999',
+    period: '/year',
     desc: 'For mid-size businesses',
     features: ['4 service visits/year', 'Priority fault response', 'UPS & inverter checkup', 'Load testing', 'Annual safety audit'],
     color: '#22C55E',
@@ -58,7 +59,8 @@ const amcPlans = [
   },
   {
     name: 'Premium AMC',
-    price: '₹18,999/year',
+    price: '₹18,999',
+    period: '/year',
     desc: 'For industries & large offices',
     features: ['12 service visits/year', '24/7 emergency support', 'Full panel maintenance', 'IoT monitoring included', 'Dedicated engineer', 'Compliance reports'],
     color: '#7C3AED',
@@ -67,121 +69,170 @@ const amcPlans = [
 
 export default function ServicesPage() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col bg-background">
       <Navbar />
 
       <PageHero
-        title="Our Services"
-        subtitle="From electrical installation to solar systems and IoT automation — comprehensive end-to-end solutions for homes, businesses, and industries across Maharashtra."
+        title="Solutions & Support"
+        subtitle="Expert electrical engineering, solar deployment, and smart IoT automation. We don't just install; we ensure your infrastructure runs at peak efficiency."
       />
 
-      {/* Services Grid */}
-      <section className="py-20" style={{ backgroundColor: 'var(--background, #FFFFFF)' }}>
+      {/* Editorial Service Grid */}
+      <section className="py-24 relative overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {allServices.map((service) => {
-              const Icon = service.icon
-              return (
-                <div key={service.title} className="card bg-white p-8 group flex flex-col hover:border-[#0077CC]/20">
-                  <div
-                    className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110"
-                    style={{ background: service.bg, color: service.color }}
-                  >
-                    <Icon size={30} />
+          <div className="text-center mb-20">
+            <div className="inline-block px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em] mb-6 border border-primary/20">Service Catalog</div>
+            <h2 className="text-4xl md:text-5xl font-black font-poppins tracking-tighter italic">Engineered <span className="text-gradient">Integrity.</span></h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+            {allServices.map((service, i) => (
+              <motion.div 
+                key={service.title}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass-card p-10 group hover:bg-background transition-colors flex flex-col md:flex-row gap-8 hover:border-primary/30"
+              >
+                <div className="md:w-1/3">
+                  <div className="w-20 h-20 rounded-[2rem] bg-muted flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform">
+                    <service.icon size={36} className="text-primary" />
                   </div>
-                  <h3 className="text-2xl font-bold font-poppins mb-3" style={{ color: '#0F172A' }}>{service.title}</h3>
-                  <p className="text-sm leading-relaxed mb-6 flex-1" style={{ color: '#64748B' }}>{service.description}</p>
-
-                  <ul className="space-y-2.5 mb-8">
-                    {service.features.map((f) => (
-                      <li key={f} className="flex items-center gap-3 text-sm" style={{ color: '#374151' }}>
-                        <CheckCircle size={15} style={{ color: service.color }} className="flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link href="/contact"
-                    className="flex items-center gap-2 text-sm font-bold transition-all"
-                    style={{ color: service.color }}
-                  >
-                    Enquire Now <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                  <h3 className="text-2xl font-black font-poppins tracking-tighter mb-4 leading-none">{service.title}</h3>
+                  <Link href="/contact" className="text-primary font-black text-xs uppercase tracking-widest flex items-center gap-2 group/link">
+                    Enquire <ArrowRight size={14} className="group-hover/link:translate-x-1 transition-transform" />
                   </Link>
                 </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* AMC Plans */}
-      <section className="py-20" style={{ backgroundColor: 'var(--muted, #F1F5F9)' }}>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-14">
-            <p className="section-label">Maintenance Plans</p>
-            <h2 className="text-3xl font-bold font-poppins" style={{ color: '#0F172A' }}>
-              Annual Maintenance Contract <span style={{ color: '#0077CC' }}>(AMC) Plans</span>
-            </h2>
-            <p className="mt-3 max-w-xl mx-auto text-sm" style={{ color: '#64748B' }}>
-              Choose a plan that fits your scale — residential, commercial, or industrial. All plans include priority support.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {amcPlans.map((plan) => (
-              <div
-                key={plan.name}
-                className={`card bg-white p-8 flex flex-col relative ${plan.popular ? 'border-2 shadow-xl' : ''}`}
-                style={plan.popular ? { borderColor: plan.color } : {}}
-              >
-                {plan.popular && (
-                  <div
-                    className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold text-white"
-                    style={{ background: plan.color }}
-                  >
-                    Most Popular
+                <div className="md:w-2/3 border-l border-border/50 md:pl-8">
+                  <p className="text-muted-foreground font-medium mb-6 leading-relaxed italic line-clamp-3">
+                    &ldquo;{service.description}&rdquo;
+                  </p>
+                  <div className="grid grid-cols-1 gap-3">
+                    {service.features.slice(0, 4).map((f) => (
+                      <div key={f} className="flex items-center gap-3 text-sm font-bold opacity-80 group-hover:opacity-100 transition-opacity">
+                         <CheckCircle size={14} className="text-primary" />
+                         {f}
+                      </div>
+                    ))}
                   </div>
-                )}
-                <h3 className="font-bold font-poppins text-xl mb-1" style={{ color: '#0F172A' }}>{plan.name}</h3>
-                <p className="text-xs mb-4" style={{ color: '#94A3B8' }}>{plan.desc}</p>
-                <div className="text-3xl font-bold font-poppins mb-6" style={{ color: plan.color }}>{plan.price}</div>
-
-                <ul className="space-y-3 mb-8 flex-1">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-center gap-3 text-sm" style={{ color: '#374151' }}>
-                      <CheckCircle size={14} style={{ color: plan.color }} />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link href="/contact" className="btn-outline text-center justify-center" style={{ color: plan.color, borderColor: plan.color }}>
-                  Get This Plan
-                </Link>
-              </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Trust Quote */}
-      <section className="py-20" style={{ background: '#060F1E' }}>
-        <div className="container mx-auto px-6 text-center">
-          <Shield className="text-[#0077CC] w-12 h-12 mx-auto mb-6 animate-pulse" />
-          <h2 className="text-3xl font-bold font-poppins mb-4 text-white">
-            Uncompromising <span style={{ color: '#0077CC' }}>Safety & Quality</span>
-          </h2>
-          <p className="text-white/60 max-w-2xl mx-auto leading-relaxed mb-8">
-            &ldquo;Every project at Meeto Electric is executed with the highest safety benchmarks. Our certified engineers ensure that innovation never compromises reliability — and your investment is protected with our AMC warranty.&rdquo;
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:8788090789" className="btn-primary px-8 py-3.5">
-              <Phone size={18} /> Call Us: 8788090789
-            </a>
-            <a href="https://wa.me/918055630056" target="_blank" rel="noopener noreferrer" className="btn-secondary px-8 py-3.5">
-              <MessageCircle size={18} /> WhatsApp Us
-            </a>
+      {/* AMC Pricing Section */}
+      <section className="py-32 bg-muted/30 relative overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl md:text-5xl font-black font-poppins tracking-tighter italic mb-4">Maintenance <span className="text-gradient">Excellence.</span></h2>
+            <p className="text-xl text-muted-foreground font-medium max-w-2xl mx-auto italic">
+              Prevent downtime with Meeto&apos;s Annual Maintenance Contracts. Scalable protection for homes and industries.
+            </p>
           </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {amcPlans.map((plan, i) => (
+              <motion.div 
+                key={plan.name}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className={`glass-premium rounded-[3rem] p-10 flex flex-col relative overflow-hidden ${plan.popular ? 'border-primary shadow-2xl scale-105 z-10' : 'border-border/50 opacity-90'}`}
+              >
+                {plan.popular && (
+                  <div className="absolute top-0 right-0 py-2 px-8 bg-primary text-[10px] font-black uppercase tracking-widest rounded-bl-3xl shadow-lg">
+                    Highest Value
+                  </div>
+                )}
+                
+                <div className="mb-10">
+                  <h3 className="text-2xl font-black font-poppins tracking-tighter mb-1 leading-none">{plan.name}</h3>
+                  <p className="text-xs font-bold text-muted-foreground uppercase">{plan.desc}</p>
+                </div>
+
+                <div className="mb-10 flex items-baseline gap-1">
+                  <span className="text-5xl font-black font-poppins tracking-tighter text-gradient">{plan.price}</span>
+                  <span className="text-lg font-black opacity-30 italic">{plan.period}</span>
+                </div>
+
+                <div className="space-y-4 mb-12 flex-1">
+                  {plan.features.map((f) => (
+                    <div key={f} className="flex items-start gap-4">
+                      <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <CheckCircle size={12} className="text-primary" />
+                      </div>
+                      <span className="text-sm font-bold opacity-80">{f}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <Link 
+                  href="/contact" 
+                  className={`w-full py-5 rounded-2xl text-center font-black uppercase tracking-widest text-xs transition-all ${plan.popular ? 'bg-primary text-white shadow-xl shadow-primary/20 hover:scale-[1.02]' : 'bg-muted hover:bg-border'}`}
+                >
+                  Request Proposal
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Safety & Compliance (Dark Section) */}
+      <section className="py-32 bg-[#060F1E] relative overflow-hidden text-white">
+        <div className="absolute inset-0 bg-aurora opacity-10" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="max-w-4xl mx-auto text-center">
+            <Shield className="text-primary w-20 h-20 mx-auto mb-10 drop-shadow-[0_0_20px_rgba(0,119,204,0.5)]" />
+            <h2 className="text-4xl md:text-5xl font-black font-poppins tracking-tighter mb-8 italic">Uncompromising <span className="text-gradient">Safety.</span></h2>
+            <p className="text-2xl text-white/60 font-medium leading-relaxed mb-16 italic">
+              &ldquo;Safety isn&apos;t a feature; it&apos;s the foundation. Every Meeto project undergoes rigorous load testing and compliance checks to ensure your peace of mind.&rdquo;
+            </p>
+            
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+              <a href="tel:8788090789" className="glass-premium border-white/10 px-10 py-5 flex items-center justify-center gap-4 hover:border-primary/50 transition-colors group">
+                <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <Phone size={20} />
+                </div>
+                <div className="text-left">
+                  <div className="text-[10px] font-black uppercase tracking-widest opacity-50">Support Line</div>
+                  <div className="text-lg font-black font-poppins">+91 87880 90789</div>
+                </div>
+              </a>
+
+              <a href="https://wa.me/918055630056" target="_blank" rel="noopener noreferrer" className="glass-premium border-white/10 px-10 py-5 flex items-center justify-center gap-4 hover:border-primary/50 transition-colors group">
+                <div className="w-10 h-10 rounded-full bg-[#22C55E]/10 flex items-center justify-center text-[#22C55E] group-hover:scale-110 transition-transform">
+                  <MessageCircle size={20} />
+                </div>
+                <div className="text-left">
+                  <div className="text-[10px] font-black uppercase tracking-widest opacity-50">Live Chat</div>
+                  <div className="text-lg font-black font-poppins">WhatsApp Meeto</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Emergency Call-to-Action */}
+      <section className="py-24">
+        <div className="container mx-auto px-6">
+           <div className="glass-card p-12 md:p-20 relative overflow-hidden flex flex-col items-center text-center">
+              <div className="w-20 h-20 rounded-full bg-red-500/10 flex items-center justify-center text-red-500 mb-8 animate-pulse shadow-lg shadow-red-500/10 ring-1 ring-red-500/20">
+                <Zap size={32} />
+              </div>
+              <h2 className="text-3xl font-black font-poppins tracking-tighter italic mb-4">Emergency Support?</h2>
+              <p className="text-lg text-muted-foreground font-medium mb-10 max-w-xl mx-auto">
+                24/7 priority response for industrial faults and electrical emergencies. Our team is ready to deploy.
+              </p>
+              <Link href="/contact" className="btn-nextgen-primary px-12 py-5 text-lg">
+                Get Immediate Quote
+              </Link>
+           </div>
         </div>
       </section>
 

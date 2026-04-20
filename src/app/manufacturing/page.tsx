@@ -1,227 +1,217 @@
+'use client'
+
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/BrandFooter'
 import PageHero from '@/components/layout/PageHero'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 import AIChatbot from '@/components/ui/AIChatbot'
-import { Factory, ShieldCheck, Microscope, Cpu, Leaf, Award, CheckCircle, Zap, Package, Wrench, BarChart3 } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Factory, ShieldCheck, Microscope, Cpu, Leaf, Award, Zap, Package, Wrench, BarChart3, ArrowRight } from 'lucide-react'
 import Link from 'next/link'
 
 const capabilities = [
-  { title: 'BLDC Motor Engineering', description: 'In-house design and assembly of brushless DC motors optimized for fans, coolers, and mixer grinders — delivering 65% energy savings.', icon: Zap, color: '#0077CC', bg: 'rgba(0,119,204,0.08)' },
-  { title: 'Thermal Management', description: 'Advanced heat dissipation technology integrated into our BLDC cooling systems for extended product lifespan and reliability.', icon: Cpu, color: '#7C3AED', bg: 'rgba(124,58,237,0.08)' },
-  { title: 'Energy Efficiency R&D', description: 'Continuous development to push BLDC efficiency boundaries — targeting BEE 5-Star ratings across all product lines.', icon: Leaf, color: '#22C55E', bg: 'rgba(34,197,94,0.08)' },
-  { title: 'Custom OEM/ODM', description: 'We accept custom BLDC appliance development for distributors and white-label partners — specifications, branding, and packaging.', icon: Package, color: '#F59E0B', bg: 'rgba(245,158,11,0.08)' },
-  { title: 'Smart Product Integration', description: 'IoT-ready products with Wi-Fi control modules, app connectivity, and energy monitoring built into our appliances.', icon: Wrench, color: '#0EA5E9', bg: 'rgba(14,165,233,0.08)' },
-  { title: 'Performance Testing', description: 'Every unit undergoes rigorous electrical, thermal, vibration, and longevity testing before leaving our manufacturing facility.', icon: BarChart3, color: '#EC4899', bg: 'rgba(236,72,153,0.08)' },
+  { title: 'BLDC Motor Engineering', description: 'In-house design and assembly of brushless DC motors optimized for fans, coolers, and mixer grinders — delivering 65% energy savings.', icon: Zap, color: '#0077CC' },
+  { title: 'Thermal Management', description: 'Advanced heat dissipation technology integrated into our BLDC cooling systems for extended product lifespan and reliability.', icon: Cpu, color: '#7C3AED' },
+  { title: 'Energy Efficiency R&D', description: 'Continuous development to push BLDC efficiency boundaries — targeting BEE 5-Star ratings across all product lines.', icon: Leaf, color: '#22C55E' },
+  { title: 'Custom OEM/ODM', description: 'We accept custom BLDC appliance development for distributors and white-label partners — specifications, branding, and packaging.', icon: Package, color: '#F59E0B' },
+  { title: 'Smart Product Integration', description: 'IoT-ready products with Wi-Fi control modules, app connectivity, and energy monitoring built into our appliances.', icon: Wrench, color: '#0EA5E9' },
+  { title: 'Performance Testing', description: 'Every unit undergoes rigorous electrical, thermal, vibration, and longevity testing before leaving our manufacturing facility.', icon: BarChart3, color: '#EC4899' },
 ]
 
 const qaSteps = [
-  { step: '01', title: 'Incoming Component Inspection', desc: 'All raw materials and components are inspected against IS/IEC quality specs before entering the production line.' },
-  { step: '02', title: 'In-Process Quality Checks', desc: 'Quality checkpoints at every stage of assembly ensure defects are caught early — not after final build.' },
-  { step: '03', title: 'Electrical Performance Testing', desc: 'Voltage, current, power factor, speed, and efficiency are measured and verified against BEE standards.' },
-  { step: '04', title: 'Thermal & Load Testing', desc: 'Products are stress-tested at rated load for extended hours to ensure thermal stability and motor reliability.' },
-  { step: '05', title: 'Final Inspection & Certification', desc: 'Each unit receives a final visual and functional inspection. Passing units are tagged and certified before packaging.' },
-  { step: '06', title: 'Post-Sale Quality Tracking', desc: 'Field performance data from customers is fed back into R&D to continuously improve future product generations.' },
+  { step: '01', title: 'Component Inspection', desc: 'All raw materials are inspected against IS/IEC quality specs before entering production.' },
+  { step: '02', title: 'In-Process Checks', desc: 'Real-time monitoring at every assembly stage ensures early detection of anomalies.' },
+  { step: '03', title: 'Efficiency Metrics', desc: 'Voltage, current, and power factor verified against BEE 5-Star efficiency standards.' },
+  { step: '04', title: 'Thermal Stability', desc: 'Motors are stress-tested at maximum load for extended hours to guarantee durability.' },
+  { step: '05', title: 'Visual & Functional Audit', desc: 'Final 360° inspection of every unit before packaging and certification.' },
+  { step: '06', title: 'Continuous Feedback', desc: 'Field data analysis feeds back into R&D to drive iterative hardware improvements.' },
 ]
 
 const rdHighlights = [
-  'BLDC winding configuration optimization for minimum heat generation',
-  'Capacitor-less starting circuits reducing startup power draw',
-  'Variable frequency drives for infinitely adjustable motor speed',
-  'Smart energy monitoring ICs for real-time consumption tracking',
-  'Humidity and temperature sensing for auto-adjustable cooler speed',
-  'Hybrid solar-grid switching controllers for solar appliances',
-]
-
-const products = [
-  { name: 'BLDC Ceiling Fans', spec: '28W | Remote | BEE 5-Star' },
-  { name: 'BLDC Air Coolers', spec: '55L | Auto-fill | Inverter motor' },
-  { name: 'BLDC Mixer Grinders', spec: '500W | 3 jars | Low noise' },
-  { name: 'Solar Air Conditioners', spec: '1T & 1.5T | DC compressor | MNRE' },
-  { name: 'Solar Fans', spec: '24W panel | Off-grid | Zero ₹ bill' },
+  'Heat-optimized BLDC winding and stator design',
+  'Capacitor-less ultra-low start power draw',
+  'Variable frequency drive (VFD) motor control',
+  'Real-time IoT energy consumption tracking',
+  'Humidity-responsive auto-cooling algorithms',
+  'Advanced hybrid solar-grid switching logic',
 ]
 
 export default function ManufacturingPage() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col bg-background">
       <Navbar />
 
       <PageHero
-        title="Our Manufacturing"
-        subtitle="Made in India — Meeto Electric Solution is a manufacturer of BLDC-powered, energy-efficient appliances. From motor engineering to IoT integration, we build it all in-house."
+        title="Factory Excellence"
+        subtitle="Meeto Electric Solution is a vertically integrated manufacturer of BLDC-powered, high-efficiency appliances. We design, engineer, and build 100% in-house."
       />
 
-      {/* Made in India Banner */}
-      <section style={{ background: 'linear-gradient(135deg, #0077CC, #0EA5E9)' }} className="py-6">
-        <div className="container mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4 text-white">
-            <Factory size={32} />
-            <div>
-              <div className="font-bold font-poppins text-lg">🇮🇳 Proud Indian Manufacturer</div>
-              <div className="text-white/80 text-sm">Designed, developed &amp; manufactured in India</div>
-            </div>
-          </div>
-          <div className="flex gap-6 text-white text-center">
-            <div><div className="text-2xl font-bold font-poppins">100%</div><div className="text-xs text-white/70">In-House Mfg</div></div>
-            <div><div className="text-2xl font-bold font-poppins">BEE ⭐⭐⭐⭐⭐</div><div className="text-xs text-white/70">Star Rated Products</div></div>
-            <div><div className="text-2xl font-bold font-poppins">IS/IEC</div><div className="text-xs text-white/70">Compliant</div></div>
-          </div>
-        </div>
-      </section>
-
-      {/* Manufacturing Capabilities */}
-      <section className="py-24" style={{ backgroundColor: 'var(--background, #FFFFFF)' }}>
+      {/* Made in India Hero Banner */}
+      <section className="py-20 -mt-20 relative z-20">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="section-label">In-House Capabilities</p>
-            <h2 className="text-3xl md:text-4xl font-bold font-poppins" style={{ color: '#0F172A' }}>
-              What We <span className="text-gradient">Manufacture</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {capabilities.map((cap) => {
-              const Icon = cap.icon
-              return (
-                <div key={cap.title} className="card group bg-white p-8 hover:border-[#0077CC]/20">
-                  <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-5 transition-transform group-hover:scale-110" style={{ background: cap.bg, color: cap.color }}>
-                    <Icon size={26} />
-                  </div>
-                  <h3 className="text-lg font-bold font-poppins mb-2" style={{ color: '#0F172A' }}>{cap.title}</h3>
-                  <p className="text-sm leading-relaxed" style={{ color: '#64748B' }}>{cap.description}</p>
+          <motion.div 
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-premium rounded-[3rem] p-10 md:p-16 border border-border/50 shadow-2xl overflow-hidden relative"
+          >
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/10 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2" />
+            
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-12 relative z-10">
+              <div className="flex items-center gap-8">
+                <div className="w-24 h-24 rounded-[2rem] bg-background shadow-xl flex items-center justify-center border border-border">
+                  <Factory size={48} className="text-primary" />
                 </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+                <div>
+                  <h2 className="text-3xl font-black font-poppins tracking-tighter italic">Proudly <span className="text-gradient">Made in India.</span></h2>
+                  <p className="text-lg text-muted-foreground font-medium">Headquartered in Nanded, Serving the Nation.</p>
+                </div>
+              </div>
 
-      {/* Product Range */}
-      <section className="py-20" style={{ backgroundColor: 'var(--muted, #F1F5F9)' }}>
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="section-label">Our Product Range</p>
-              <h2 className="text-3xl font-bold font-poppins mb-6" style={{ color: '#0F172A' }}>
-                5 Core Products.<br /><span className="text-gradient">All Manufactured In-House.</span>
-              </h2>
-              <p className="text-sm leading-relaxed mb-8" style={{ color: '#64748B' }}>
-                Every product we sell is engineered, assembled, and quality-tested in our own facility.
-              </p>
-              <div className="space-y-4">
-                {products.map((p) => (
-                  <div key={p.name} className="flex items-center gap-4 bg-white p-4 rounded-xl border" style={{ borderColor: '#E2E8F0' }}>
-                    <CheckCircle size={18} style={{ color: '#22C55E' }} className="flex-shrink-0" />
-                    <div>
-                      <div className="font-bold text-sm" style={{ color: '#0F172A' }}>{p.name}</div>
-                      <div className="text-xs" style={{ color: '#94A3B8' }}>{p.spec}</div>
-                    </div>
+              <div className="flex flex-wrap gap-8 justify-center">
+                {[
+                  { value: '100%', label: 'In-House Mfg' },
+                  { value: 'BEE 5★', label: 'Star Rated' },
+                  { value: 'IS/IEC', label: 'Compliant' },
+                ].map((stat) => (
+                  <div key={stat.label} className="text-center px-8 border-x border-border/50">
+                    <div className="text-4xl font-black font-poppins tracking-tighter text-gradient">{stat.value}</div>
+                    <div className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">{stat.label}</div>
                   </div>
                 ))}
               </div>
-              <div className="mt-8 flex gap-4">
-                <Link href="/products" className="btn-primary px-7 py-3">View All Products</Link>
-                <Link href="/contact" className="btn-outline px-7 py-3">Custom OEM Enquiry</Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Core Manufacturing Capabilities */}
+      <section className="py-24">
+        <div className="container mx-auto px-6">
+           <div className="text-center mb-20">
+             <div className="inline-block px-5 py-2 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.3em] mb-6 border border-primary/20">Manufacturing Stack</div>
+             <h2 className="text-4xl md:text-5xl font-black font-poppins tracking-tighter italic">Precision <span className="text-gradient">Engineering.</span></h2>
+           </div>
+
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {capabilities.map((cap, i) => (
+              <motion.div 
+                key={cap.title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                className="glass-card p-10 group hover:bg-background transition-colors"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-muted flex items-center justify-center mb-8 shadow-inner group-hover:scale-110 transition-transform">
+                  <cap.icon size={32} className="text-primary" />
+                </div>
+                <h3 className="text-2xl font-black font-poppins tracking-tighter mb-4">{cap.title}</h3>
+                <p className="text-muted-foreground font-medium leading-relaxed">{cap.description}</p>
+              </motion.div>
+            ))}
+           </div>
+        </div>
+      </section>
+
+      {/* 6-Stage Quality Process (Vertical Path) */}
+      <section className="py-32 bg-muted/30 relative overflow-hidden">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl font-black font-poppins tracking-tighter mb-4 italic">The <span className="text-gradient">Zero-Defect</span> Process.</h2>
+            <p className="text-xl text-muted-foreground font-medium">6 Stages of Uncompromising Quality Control.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-20 relative">
+             <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-1 bg-gradient-to-b from-primary via-secondary to-primary hidden md:block opacity-20" />
+             
+             {qaSteps.map((qa, i) => (
+               <motion.div 
+                key={qa.step}
+                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className={`glass-card p-8 relative ${i % 2 !== 0 ? 'md:mt-20' : ''}`}
+               >
+                 <div className="absolute -top-10 left-8 md:static text-6xl font-black font-poppins text-primary/10 mb-4">{qa.step}</div>
+                 <h4 className="text-xl font-black font-poppins tracking-tight mb-3 flex items-center gap-3">
+                   <ShieldCheck className="text-primary" size={20} />
+                   {qa.title}
+                 </h4>
+                 <p className="text-muted-foreground font-medium leading-relaxed text-sm">{qa.desc}</p>
+               </motion.div>
+             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* R&D & Innovation Section (Dark Grid) */}
+      <section className="py-32 bg-[#060F1E] relative overflow-hidden text-white">
+        <div className="absolute inset-0 bg-aurora opacity-10" />
+        <div className="container mx-auto px-6 relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+            <div>
+              <div className="inline-block px-5 py-2 rounded-full bg-blue-500/10 text-blue-400 text-[10px] font-black uppercase tracking-[0.3em] mb-8 border border-blue-500/20 shadow-sm">
+                Innovation Lab
+              </div>
+              <h2 className="text-5xl font-black font-poppins tracking-tighter mb-10 italic">Research & <span className="text-gradient">Legacy.</span></h2>
+              <p className="text-xl text-white/60 font-medium leading-relaxed mb-12">
+                Our R&D division is where physics meets efficiency. We benchmark our products against world-class standards to ensure every Meeto appliance is a masterpiece of energy engineering.
+              </p>
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                {rdHighlights.map((h) => (
+                  <div key={h} className="flex items-center gap-4 group">
+                    <div className="w-2 h-2 rounded-full bg-primary" />
+                    <span className="text-sm font-bold opacity-70 group-hover:opacity-100 transition-opacity">{h}</span>
+                  </div>
+                ))}
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
+
+            <div className="space-y-6">
               {[
-                { label: 'Products Manufactured', value: '5+', color: '#0077CC' },
-                { label: 'Years in Manufacturing', value: '1+', color: '#22C55E' },
-                { label: 'QA Checkpoints', value: '6 Stage', color: '#7C3AED' },
-                { label: 'Energy Savings Achieved', value: '65%', color: '#F59E0B' },
-              ].map((stat) => (
-                <div key={stat.label} className="card bg-white p-6 text-center">
-                  <div className="text-3xl font-bold font-poppins mb-2" style={{ color: stat.color }}>{stat.value}</div>
-                  <div className="text-xs font-semibold" style={{ color: '#64748B' }}>{stat.label}</div>
-                </div>
+                { icon: Microscope, title: 'Precision Testing', desc: 'Power analyzers and thermal maps for peak efficiency.' },
+                { icon: Award, title: 'BEE Certification', desc: 'Standardized developmental loop for 5-star ratings.' },
+                { icon: Cpu, title: 'IoT Firmware', desc: 'Custom smart stack built for seamless home automation.' },
+              ].map((item, i) => (
+                <motion.div 
+                  key={item.title}
+                  initial={{ opacity: 0, x: 50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.1 }}
+                  className="glass-premium p-8 flex gap-6 border border-white/10 group hover:border-primary/50 transition-colors"
+                >
+                   <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                      <item.icon size={32} />
+                   </div>
+                   <div>
+                      <h4 className="text-xl font-black font-poppins tracking-tight mb-2">{item.title}</h4>
+                      <p className="text-white/50 text-sm font-medium">{item.desc}</p>
+                   </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Quality Assurance */}
-      <section className="py-24" style={{ backgroundColor: 'var(--background, #FFFFFF)' }}>
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <p className="section-label">Quality Assurance</p>
-            <h2 className="text-3xl md:text-4xl font-bold font-poppins" style={{ color: '#0F172A' }}>
-              6-Stage <span className="text-gradient">Quality Process</span>
-            </h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {qaSteps.map((qa) => (
-              <div key={qa.step} className="card bg-white p-8 group hover:border-[#22C55E]/30 relative overflow-hidden">
-                <div className="absolute top-4 right-4 text-6xl font-bold font-poppins opacity-[0.04]" style={{ color: '#0077CC' }}>{qa.step}</div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(34,197,94,0.1)', color: '#22C55E' }}>
-                    <ShieldCheck size={20} />
-                  </div>
-                  <span className="text-xs font-bold" style={{ color: '#22C55E' }}>STEP {qa.step}</span>
-                </div>
-                <h3 className="font-bold font-poppins text-base mb-2" style={{ color: '#0F172A' }}>{qa.title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: '#64748B' }}>{qa.desc}</p>
+      {/* OEM/ODM CTA */}
+      <section className="py-32">
+        <div className="container mx-auto px-6 max-w-5xl">
+           <div className="glass-premium rounded-[4rem] p-16 md:p-24 text-center border border-border/50 shadow-2xl relative overflow-hidden group">
+              <div className="absolute inset-0 bg-primary/[0.02] group-hover:bg-primary/[0.04] transition-colors" />
+              <div className="relative z-10">
+                <h2 className="text-4xl md:text-5xl font-black font-poppins tracking-tighter mb-8 italic">Custom BLDC <span className="text-gradient">Manufacturing?</span></h2>
+                <p className="text-xl text-muted-foreground font-medium mb-12 max-w-2xl mx-auto">
+                  Partner with us for OEM/ODM excellence. We develop custom energy-efficient appliances under your brand with our world-class BLDC stack.
+                </p>
+                <Link href="/contact" className="btn-nextgen-primary px-12 py-5 text-lg">
+                  Start OEM Collaboration <ArrowRight size={20} />
+                </Link>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Research & Development */}
-      <section className="py-24" style={{ background: '#060F1E' }}>
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <p className="section-label">Innovation & R&amp;D</p>
-              <h2 className="text-3xl font-bold font-poppins mb-6 text-white">
-                Research &amp; Development<br />
-                <span style={{ color: '#0077CC' }}>Driving Our Innovation</span>
-              </h2>
-              <p className="text-white/60 leading-relaxed mb-8 text-sm">
-                Our R&D team is constantly pushing the boundaries of what BLDC technology can achieve.
-              </p>
-              <div className="space-y-3">
-                {rdHighlights.map((h) => (
-                  <div key={h} className="flex items-start gap-3">
-                    <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style={{ background: 'rgba(0,119,204,0.2)' }}>
-                      <Microscope size={11} style={{ color: '#0077CC' }} />
-                    </div>
-                    <span className="text-sm text-white/70">{h}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="space-y-6">
-              {[
-                { icon: Microscope, title: 'Lab-Grade Testing Equipment', desc: 'Power analyzers, thermal cameras, vibration meters and oscilloscopes for precision measurement.', color: '#0077CC' },
-                { icon: Award, title: 'BEE Certified Development', desc: 'All new products are designed to meet BEE 5-Star energy efficiency requirements from day one.', color: '#22C55E' },
-                { icon: Cpu, title: 'Firmware & IoT Integration', desc: 'Custom firmware for smart control, energy tracking, and app-based management.', color: '#7C3AED' },
-              ].map((item) => {
-                const Icon = item.icon
-                return (
-                  <div key={item.title} className="flex gap-5 p-6 rounded-2xl" style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                    <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: `${item.color}18`, color: item.color }}>
-                      <Icon size={22} />
-                    </div>
-                    <div>
-                      <h4 className="font-bold font-poppins text-white mb-1">{item.title}</h4>
-                      <p className="text-sm text-white/50">{item.desc}</p>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16" style={{ backgroundColor: 'var(--muted, #F1F5F9)' }}>
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-2xl font-bold font-poppins mb-3" style={{ color: '#0F172A' }}>Interested in Custom BLDC Product Development?</h2>
-          <p className="mb-6 text-sm" style={{ color: '#64748B' }}>We work with distributors, OEMs, and businesses to develop custom energy-efficient appliances under your brand.</p>
-          <Link href="/contact" className="btn-primary px-8 py-3.5 text-base">
-            Enquire About OEM / Custom Development
-          </Link>
+           </div>
         </div>
       </section>
 

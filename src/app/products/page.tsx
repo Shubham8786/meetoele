@@ -1,12 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect, createElement } from 'react'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/BrandFooter'
 import PageHero from '@/components/layout/PageHero'
 import WhatsAppButton from '@/components/ui/WhatsAppButton'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Wind, Sun, CheckCircle, Zap, MessageCircle, ArrowRight, X, Phone } from 'lucide-react'
+import { CheckCircle, Zap, MessageCircle, ArrowRight, X, Phone, ShoppingBag, Loader2 } from 'lucide-react'
+import { getIcon } from '@/lib/icons'
+import { db } from '@/lib/firebase'
+import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore'
 
 type Product = {
   id: string
@@ -19,186 +22,147 @@ type Product = {
   badge: string
   badgeType: 'blue' | 'green' | 'yellow'
   color: string
-  icon: React.ElementType
+  iconName: string
 }
 
-const products: Product[] = [
-  // BLDC
-  {
-    id: 'bldc-fan',
-    name: 'BLDC Ceiling Fan',
-    category: 'bldc',
-    tagline: 'Whisper-quiet, energy-smart comfort',
-    features: ['BLDC motor — 28W only', 'Remote + app control', 'BEE 5-Star rated', 'Maintenance-free brushless motor', '5-speed settings'],
-    energySaving: 'Save up to 65% vs conventional fans',
-    price: 'Starting ₹3,500',
-    badge: 'BEE 5-Star',
-    badgeType: 'blue',
-    color: '#0077CC',
-    icon: Wind,
-  },
-  {
-    id: 'bldc-cooler',
-    name: 'BLDC Air Cooler',
-    category: 'bldc',
-    tagline: 'Powerful cooling, minimal electricity',
-    features: ['BLDC inverter motor', 'Humidity control feature', 'Large water tank (55L)', 'Auto-fill option', 'Remote controlled'],
-    energySaving: '60% lower power consumption',
-    price: 'Starting ₹8,000',
-    badge: 'Energy Saver',
-    badgeType: 'blue',
-    color: '#0077CC',
-    icon: Wind,
-  },
-  {
-    id: 'bldc-mixer',
-    name: 'BLDC Mixer Grinder',
-    category: 'bldc',
-    tagline: 'High-power, low-energy kitchen companion',
-    features: ['BLDC 500W motor', '3 stainless steel jars', 'Overload protection', 'Low noise operation', '5-year motor warranty'],
-    energySaving: '50% less electricity than conventional',
-    price: 'Starting ₹2,800',
-    badge: 'Low Noise',
-    badgeType: 'yellow',
-    color: '#0EA5E9',
-    icon: Zap,
-  },
-  // Solar
-  {
-    id: 'solar-ac-indoor',
-    name: 'Solar AC — Indoor Unit',
-    category: 'solar',
-    tagline: 'Stay cool with zero fuel cost',
-    features: ['DC-powered compressor', 'Hybrid: solar + grid fallback', '1 Ton & 1.5 Ton available', 'Auto-switch to grid at night', 'MNRE approved'],
-    energySaving: '80% electricity savings vs standard AC',
-    price: 'Starting ₹45,000',
-    badge: 'MNRE Approved',
-    badgeType: 'green',
-    color: '#22C55E',
-    icon: Sun,
-  },
-  {
-    id: 'solar-ac-outdoor',
-    name: 'Solar AC — Outdoor Unit',
-    category: 'solar',
-    tagline: 'Industrial-grade solar compressor',
-    features: ['High-efficiency solar panels', 'Compatible with indoor units', 'Weather-resistant casing', 'Low maintenance', 'Covers 600–900 sq ft'],
-    energySaving: 'Zero grid usage on sunny days',
-    price: 'Starting ₹18,000',
-    badge: 'Zero Grid',
-    badgeType: 'green',
-    color: '#22C55E',
-    icon: Sun,
-  },
-  {
-    id: 'solar-fan',
-    name: 'Solar Fan',
-    category: 'solar',
-    tagline: 'Run entirely on sunlight',
-    features: ['DC solar fan (separate panel)', 'Works without battery', '24W panel included', 'Variable speed controller', 'Off-grid capable'],
-    energySaving: '100% solar powered — ₹0 electricity',
-    price: 'Starting ₹2,200',
-    badge: '100% Solar',
-    badgeType: 'green',
-    color: '#22C55E',
-    icon: Sun,
-  },
-  {
-    id: 'solar-inverter',
-    name: 'Solar Inverter',
-    category: 'solar',
-    tagline: 'Clean power for your entire home',
-    features: ['Grid-tie & off-grid modes', '1kW – 10kW range', 'Battery backup compatible', 'Wi-Fi monitoring app', 'MNRE & BIS certified'],
-    energySaving: 'Reduce grid bill by up to 90%',
-    price: 'Starting ₹12,000',
-    badge: 'BIS Certified',
-    badgeType: 'green',
-    color: '#22C55E',
-    icon: Sun,
-  },
-]
+// Removed hardcoded products. Will fetch from Firestore.
 
 const tabs = [
-  { id: 'all', label: 'All Products' },
-  { id: 'bldc', label: 'BLDC Appliances' },
-  { id: 'solar', label: 'Solar Products' },
+  { id: 'all', label: 'All Collection' },
+  { id: 'bldc', label: 'BLDC Range' },
+  { id: 'solar', label: 'Solar Power' },
 ]
 
+function DynamicProductIcon({ name, size, className }: { name: string; size?: number; className?: string }) {
+  const icon = getIcon(name)
+  return createElement(icon, { size, className })
+}
+
 function EnquiryModal({ product, onClose }: { product: Product; onClose: () => void }) {
-  const Icon = product.icon
+  const [formData, setFormData] = useState({ name: '', phone: '', message: '' })
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [isSuccess, setIsSuccess] = useState(false)
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!formData.name || !formData.phone) return alert('Please provide name and contact number.')
+    
+    setIsSubmitting(true)
+    try {
+      await addDoc(collection(db, 'enquiries'), {
+        ...formData,
+        productName: product.name,
+        productId: product.id,
+        status: 'new',
+        createdAt: serverTimestamp(),
+        source: 'product_modal'
+      })
+      setIsSuccess(true)
+      setTimeout(() => onClose(), 2000)
+    } catch (error) {
+      console.error('Submission error:', error)
+      alert('Something went wrong. Please try again or WhatsApp us.')
+    } finally {
+      setIsSubmitting(false)
+    }
+  }
+
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4" style={{ background: 'rgba(0,0,0,0.5)', backdropFilter: 'blur(4px)' }}>
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+      <motion.div 
+        initial={{ opacity: 0 }} 
+        animate={{ opacity: 1 }} 
+        exit={{ opacity: 0 }} 
+        onClick={onClose}
+        className="absolute inset-0 bg-background/80 backdrop-blur-xl" 
+      />
       <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.9 }}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
+        initial={{ opacity: 0, scale: 0.9, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.9, y: 20 }}
+        className="glass-premium rounded-[2.5rem] shadow-2xl w-full max-w-lg overflow-hidden relative z-10 border border-border/50"
       >
-        <div className="p-6 border-b flex items-center justify-between" style={{ borderColor: '#E2E8F0' }}>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: `${product.color}15`, color: product.color }}>
-              <Icon size={20} />
+        <div className="p-8 border-b border-border/50 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-primary/10 text-primary shadow-inner">
+              <DynamicProductIcon name={product.iconName} size={24} />
             </div>
             <div>
-              <h3 className="font-bold font-poppins" style={{ color: '#0F172A' }}>Enquire: {product.name}</h3>
-              <p className="text-xs" style={{ color: '#94A3B8' }}>We'll contact you within 2 hours</p>
+              <h3 className="font-black font-poppins text-xl tracking-tight">Enquire Model</h3>
+              <p className="text-xs font-bold uppercase tracking-widest opacity-40">{product.name}</p>
             </div>
           </div>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
-            <X size={18} style={{ color: '#64748B' }} />
+          <button onClick={onClose} className="w-12 h-12 rounded-full hover:bg-muted flex items-center justify-center transition-colors">
+            <X size={20} />
           </button>
         </div>
 
-        <div className="p-6 space-y-4">
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: '#94A3B8' }}>Full Name</label>
-            <input
-              className="w-full border rounded-xl px-4 py-3 text-sm outline-none transition-all focus:border-[#0077CC]"
-              style={{ borderColor: '#E2E8F0', color: '#0F172A' }}
-              placeholder="Your Name"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: '#94A3B8' }}>Phone Number</label>
-            <input
-              className="w-full border rounded-xl px-4 py-3 text-sm outline-none transition-all focus:border-[#0077CC]"
-              style={{ borderColor: '#E2E8F0', color: '#0F172A' }}
-              placeholder="+91 XXXXX XXXXX"
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: '#94A3B8' }}>Product</label>
-            <input
-              className="w-full border rounded-xl px-4 py-3 text-sm outline-none bg-gray-50"
-              style={{ borderColor: '#E2E8F0', color: '#0F172A' }}
-              defaultValue={product.name}
-              readOnly
-            />
-          </div>
-          <div>
-            <label className="block text-xs font-bold uppercase tracking-widest mb-1.5" style={{ color: '#94A3B8' }}>Message (optional)</label>
-            <textarea
-              rows={3}
-              className="w-full border rounded-xl px-4 py-3 text-sm outline-none resize-none focus:border-[#0077CC] transition-all"
-              style={{ borderColor: '#E2E8F0', color: '#0F172A' }}
-              placeholder="Tell us your requirement..."
-            />
-          </div>
-
-          <div className="flex gap-3 pt-2">
-            <button className="btn-primary flex-1 justify-center">
-              Submit Enquiry <ArrowRight size={16} />
-            </button>
-            <a
-              href={`https://wa.me/918055630056?text=Hi, I'm interested in ${encodeURIComponent(product.name)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm transition-all"
-              style={{ background: '#25D36615', color: '#16A34A', border: '1px solid #25D36630' }}
+        <div className="p-8">
+          {isSuccess ? (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="py-12 text-center"
             >
-              <MessageCircle size={16} /> WhatsApp
-            </a>
-          </div>
+              <div className="w-20 h-20 rounded-full bg-secondary/10 text-secondary flex items-center justify-center mx-auto mb-6">
+                <CheckCircle size={40} />
+              </div>
+              <h4 className="text-2xl font-black font-poppins mb-2">Enquiry Sent!</h4>
+              <p className="text-muted-foreground font-medium italic">Our experts will contact you shortly.</p>
+            </motion.div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">Your Name</label>
+                  <input 
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({...formData, name: e.target.value})}
+                    className="w-full bg-muted/30 border border-border/50 rounded-2xl px-5 py-4 text-sm outline-none focus:border-primary/50 transition-all font-medium" 
+                    placeholder="Full Name" 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">Contact Number</label>
+                  <input 
+                    required
+                    value={formData.phone}
+                    onChange={(e) => setFormData({...formData, phone: e.target.value})}
+                    className="w-full bg-muted/30 border border-border/50 rounded-2xl px-5 py-4 text-sm outline-none focus:border-primary/50 transition-all font-medium" 
+                    placeholder="+91" 
+                  />
+                </div>
+              </div>
+              <div className="space-y-2">
+                <label className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">Requirement Notes</label>
+                <textarea 
+                  rows={3} 
+                  value={formData.message}
+                  onChange={(e) => setFormData({...formData, message: e.target.value})}
+                  className="w-full bg-muted/30 border border-border/50 rounded-2xl px-5 py-4 text-sm outline-none resize-none focus:border-primary/50 transition-all font-medium" 
+                  placeholder="Tell us about your requirement..." 
+                />
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                <button 
+                  disabled={isSubmitting}
+                  className="btn-nextgen-primary flex-1 py-4 text-base disabled:opacity-50"
+                >
+                  {isSubmitting ? 'Sending...' : 'Send Enquiry'} <ArrowRight size={18} />
+                </button>
+                <a
+                  href={`https://wa.me/918055630056?text=Hi, I'm interested in ${encodeURIComponent(product.name)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center w-16 h-16 rounded-[1.5rem] bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/20 hover:scale-105 active:scale-95 transition-all flex-shrink-0"
+                >
+                  <MessageCircle size={24} />
+                </a>
+              </div>
+            </form>
+          )}
         </div>
       </motion.div>
     </div>
@@ -206,73 +170,67 @@ function EnquiryModal({ product, onClose }: { product: Product; onClose: () => v
 }
 
 function ProductCard({ product, onEnquire }: { product: Product; onEnquire: (p: Product) => void }) {
-  const Icon = product.icon
-  const badgeClass = `badge badge-${product.badgeType}`
-
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      className="card bg-white group flex flex-col overflow-hidden"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="glass-card group flex flex-col overflow-hidden"
     >
-      {/* Image area */}
-      <div
-        className="h-44 flex items-center justify-center relative overflow-hidden"
-        style={{ background: `linear-gradient(135deg, ${product.color}08, ${product.color}18)` }}
-      >
-        <Icon size={72} style={{ color: product.color, opacity: 0.25 }} className="absolute" />
-        <div className="w-20 h-20 rounded-2xl flex items-center justify-center z-10" style={{ background: `${product.color}18`, color: product.color }}>
-          <Icon size={40} />
+      {/* Visual Area */}
+      <div className="h-64 flex items-center justify-center relative overflow-hidden bg-muted/30">
+        <div className="absolute inset-0 opacity-10 group-hover:opacity-20 transition-opacity">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 blur-[80px] rounded-full" style={{ background: product.color }} />
         </div>
-        <div className="absolute top-4 right-4">
-          <span className={badgeClass}>{product.badge}</span>
+        
+        <motion.div 
+          whileHover={{ rotate: 12, scale: 1.1 }}
+          transition={{ type: "spring", stiffness: 300 }}
+          className="w-32 h-32 rounded-[2.5rem] flex items-center justify-center z-10 bg-background shadow-2xl border border-border relative"
+        >
+          <DynamicProductIcon name={product.iconName} size={48} className="text-primary" />
+        </motion.div>
+
+        <div className="absolute top-6 right-6">
+          <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest shadow-lg ${
+            product.badgeType === 'green' ? 'bg-secondary/10 text-secondary' : 'bg-primary/10 text-primary'
+          }`}>
+            {product.badge}
+          </span>
         </div>
       </div>
 
-      <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-bold font-poppins text-lg mb-1" style={{ color: '#0F172A' }}>{product.name}</h3>
-        <p className="text-xs mb-4" style={{ color: '#94A3B8' }}>{product.tagline}</p>
+      {/* Content */}
+      <div className="p-8 flex flex-col flex-1 relative">
+        <div className="mb-6">
+          <h3 className="text-2xl font-black font-poppins tracking-tighter mb-2">{product.name}</h3>
+          <p className="text-sm font-medium text-muted-foreground line-clamp-2">{product.tagline}</p>
+        </div>
 
         {/* Energy saving highlight */}
-        <div
-          className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold mb-4"
-          style={{ background: `${product.color}10`, color: product.color }}
-        >
-          <Zap size={12} className="fill-current" />
+        <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-primary/5 text-primary text-xs font-black uppercase tracking-widest mb-8 border border-primary/10 shadow-inner">
+          <Zap size={14} className="fill-current" />
           {product.energySaving}
         </div>
 
-        <ul className="space-y-2 mb-5 flex-1">
+        <div className="space-y-4 mb-10 flex-1">
           {product.features.slice(0, 4).map((f) => (
-            <li key={f} className="flex items-center gap-2 text-xs" style={{ color: '#475569' }}>
-              <CheckCircle size={13} style={{ color: product.color }} className="flex-shrink-0" />
+            <div key={f} className="flex items-center gap-3 text-sm font-medium opacity-70">
+              <CheckCircle size={16} className="text-primary flex-shrink-0" />
               {f}
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
 
-        {product.price && (
-          <p className="text-sm font-bold mb-4" style={{ color: '#0F172A' }}>{product.price}</p>
-        )}
-
-        <div className="flex gap-2">
+        <div className="flex items-center justify-between gap-4">
+          <div className="text-xl font-black">{product.price}</div>
           <button
             onClick={() => onEnquire(product)}
-            className="btn-primary flex-1 justify-center text-sm px-4 py-2.5"
+            className="btn-nextgen-primary px-8 py-3 text-sm"
           >
             Enquire Now
           </button>
-          <a
-            href={`https://wa.me/918055630056?text=Hi, interested in ${encodeURIComponent(product.name)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center w-10 h-10 rounded-xl transition-colors"
-            style={{ background: '#25D36615', color: '#16A34A', border: '1px solid #25D36630' }}
-          >
-            <MessageCircle size={18} />
-          </a>
         </div>
       </div>
     </motion.div>
@@ -280,34 +238,52 @@ function ProductCard({ product, onEnquire }: { product: Product; onEnquire: (p: 
 }
 
 export default function ProductsPage() {
+  const [products, setProducts] = useState<Product[]>([])
+  const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('all')
   const [enquiryProduct, setEnquiryProduct] = useState<Product | null>(null)
+
+  useEffect(() => {
+    async function fetchProducts() {
+      try {
+        const querySnapshot = await getDocs(collection(db, 'products'))
+        const data = querySnapshot.docs.map(doc => ({
+          ...doc.data()
+        })) as Product[]
+        setProducts(data)
+      } catch (error) {
+        console.error('Error fetching products:', error)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchProducts()
+  }, [])
 
   const filtered = activeTab === 'all' ? products : products.filter(p => p.category === activeTab)
 
   return (
-    <main className="flex min-h-screen flex-col">
+    <main className="flex min-h-screen flex-col bg-background">
       <Navbar />
 
       <PageHero
-        title="Our Product Range"
-        subtitle="BEE-rated BLDC appliances and MNRE-approved solar products — engineered for maximum energy savings and zero compromise on performance."
+        title="Future of Energy"
+        subtitle="Explore our range of BEE-rated BLDC appliances and MNRE-approved solar solutions. Engineered for zero compromise in performance and maximum energy savings."
       />
 
-      <section className="py-16" style={{ backgroundColor: 'var(--muted, #F1F5F9)' }}>
+      <section className="py-24 relative">
         <div className="container mx-auto px-6">
           {/* Tabs */}
-          <div className="flex flex-wrap gap-3 mb-12">
+          <div className="flex flex-wrap gap-4 mb-20 justify-center">
             {tabs.map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className="px-6 py-2.5 rounded-full text-sm font-bold transition-all"
-                style={
+                className={`px-10 py-4 rounded-full text-xs font-black uppercase tracking-[0.2em] transition-all border ${
                   activeTab === tab.id
-                    ? { background: '#0077CC', color: '#FFF', boxShadow: '0 2px 12px rgba(0,119,204,0.35)' }
-                    : { background: '#FFFFFF', color: '#64748B', border: '1px solid #E2E8F0' }
-                }
+                    ? 'bg-primary text-white border-primary shadow-xl shadow-primary/20 scale-105'
+                    : 'bg-background border-border text-muted-foreground hover:border-primary/50'
+                }`}
               >
                 {tab.label}
               </button>
@@ -315,37 +291,48 @@ export default function ProductsPage() {
           </div>
 
           {/* Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <AnimatePresence mode="popLayout">
-              {filtered.map((p) => (
-                <ProductCard key={p.id} product={p} onEnquire={setEnquiryProduct} />
-              ))}
-            </AnimatePresence>
-          </div>
+          {loading ? (
+             <div className="flex flex-col items-center justify-center py-20">
+                <Loader2 size={48} className="animate-spin text-primary mb-4" />
+                <p className="text-muted-foreground font-medium italic">Loading innovative solutions...</p>
+             </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <AnimatePresence mode="popLayout">
+                {filtered.map((p) => (
+                  <ProductCard key={p.id} product={p} onEnquire={setEnquiryProduct} />
+                ))}
+              </AnimatePresence>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Contact CTA */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-2xl font-bold font-poppins mb-3" style={{ color: '#0F172A' }}>
-            Need Help Choosing the Right Product?
-          </h2>
-          <p className="mb-8" style={{ color: '#64748B' }}>
-            Call our experts or WhatsApp us — we'll guide you to the best energy-saving solution.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="tel:8788090789" className="btn-primary px-8 py-3.5">
-              <Phone size={18} /> Call 8788090789
-            </a>
-            <a
-              href="https://wa.me/918055630056"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-secondary px-8 py-3.5"
-            >
-              <MessageCircle size={18} /> WhatsApp Us
-            </a>
+      {/* Modern CTA */}
+      <section className="py-32 bg-muted/30">
+        <div className="container mx-auto px-6 max-w-5xl">
+          <div className="glass-premium rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden border border-border/50">
+             <div className="absolute top-0 right-0 w-80 h-80 bg-primary/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
+             
+             <div className="relative z-10">
+                <div className="w-20 h-20 rounded-3xl bg-primary/10 text-primary flex items-center justify-center mx-auto mb-10">
+                  <ShoppingBag size={40} />
+                </div>
+                <h2 className="text-4xl md:text-5xl font-black font-poppins tracking-tighter mb-6">
+                  Ready to upgrade to <span className="text-gradient">Smart Energy?</span>
+                </h2>
+                <p className="text-xl text-muted-foreground mb-12 max-w-2xl mx-auto font-medium">
+                  Connect with our specialists for a personalized consultant on the best appliances for your home or industry.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-6 justify-center">
+                  <a href="tel:8788090789" className="btn-nextgen-primary px-12 py-5 text-lg">
+                    <Phone size={20} /> Call Specialist
+                  </a>
+                  <a href="https://wa.me/918055630056" target="_blank" rel="noopener noreferrer" className="btn-nextgen-outline px-12 py-5 text-lg">
+                    <MessageCircle size={20} /> Chat on WhatsApp
+                  </a>
+                </div>
+             </div>
           </div>
         </div>
       </section>
@@ -358,7 +345,7 @@ export default function ProductsPage() {
       </AnimatePresence>
 
       <WhatsAppButton />
-      <Footer />
+    <Footer />
     </main>
   )
 }

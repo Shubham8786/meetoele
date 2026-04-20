@@ -17,11 +17,20 @@ function CountUp({ to, suffix }: { to: number, suffix: string }) {
   const ref = useRef(null)
 
   useEffect(() => {
-    const controls = animate(count, to, { duration: 2, ease: "easeOut" })
+    const controls = animate(count, to, { duration: 2, ease: "easeOut" as const })
     return controls.stop
   }, [count, to])
 
-  return <motion.span ref={ref}>{rounded}{suffix}</motion.span>
+  useEffect(() => {
+    const unsubscribe = rounded.on("change", (v) => {
+      if (ref.current) {
+        (ref.current as HTMLElement).textContent = v.toLocaleString() + suffix
+      }
+    })
+    return unsubscribe
+  }, [rounded, suffix])
+
+  return <span ref={ref}>0{suffix}</span>
 }
 
 export default function StatsBar() {

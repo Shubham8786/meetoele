@@ -2,9 +2,9 @@ import { NextResponse } from 'next/server'
 import { db } from '@/lib/firebase'
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
 
-export async function POST(req: Request) {
+export async function POST(request: Request) {
   try {
-    const body = await req.json()
+    const body = await request.json()
     const { name, email, phone, message } = body
 
     // 1. Validation (simple check as frontend already validates)
@@ -33,10 +33,11 @@ export async function POST(req: Request) {
       { message: 'Inquiry received successfully' },
       { status: 200 }
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     console.error('API Error:', error)
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error'
     return NextResponse.json(
-      { message: 'Internal server error', error: error.message },
+      { message: 'Internal server error', error: errorMessage },
       { status: 500 }
     )
   }

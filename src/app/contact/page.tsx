@@ -28,6 +28,9 @@ const interests = [
   'Maintenance & AMC', 'IoT Automation', 'Other',
 ]
 
+import { db } from '@/lib/firebase'
+import { collection, addDoc, serverTimestamp } from 'firebase/firestore'
+
 export default function ContactPage() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -42,14 +45,16 @@ export default function ContactPage() {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true)
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+      await addDoc(collection(db, 'enquiries'), {
+        ...data,
+        status: 'new',
+        createdAt: serverTimestamp(),
+        source: 'contact_page'
       })
-      if (response.ok) { setIsSuccess(true); reset() }
-      else throw new Error('Failed')
-    } catch {
+      setIsSuccess(true)
+      reset()
+    } catch (error) {
+      console.error('Submission error:', error)
       alert('Something went wrong. Please call us directly at 8788090789.')
     } finally {
       setIsSubmitting(false)

@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@@theme {
+@theme {
   /* Core Color Palette */
   --color-background: #FFFFFF;
   --color-foreground: #0F172A;
@@ -111,26 +111,39 @@ body {
   z-index: 0;
 }
 
-/* Glass Premium — More refined */
-.glass {
+/* Glass Utilities */
+@utility glass {
   background: var(--color-glass);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid var(--border);
 }
-[data-theme="dark"] .glass {
-  background: var(--color-dark-glass);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+
+@utility glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(40px) saturate(200%);
+  -webkit-backdrop-filter: blur(40px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
 }
 
-.glass-card {
+@utility glass-card {
   @apply glass rounded-3xl p-8;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.glass-card:hover {
-  @apply shadow-card-hover;
+
+@utility glass-card-hover {
+  box-shadow: var(--shadow-card-hover);
   transform: translateY(-4px) scale(1.01);
   border-color: rgba(0, 119, 204, 0.3);
+}
+
+[data-theme="dark"] {
+  --color-glass: rgba(10, 20, 40, 0.7);
+}
+
+.glass-card:hover {
+  @apply glass-card-hover;
 }
 
 /* Gradient text */
@@ -143,31 +156,37 @@ body {
 }
 
 /* Next Gen Buttons */
-.btn-nextgen {
+@utility btn-nextgen {
   @apply relative inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-bold transition-all duration-300 overflow-hidden active:scale-95;
 }
 
-.btn-nextgen-primary {
+@utility btn-nextgen-primary {
   @apply btn-nextgen bg-primary text-white shadow-blue;
   background: linear-gradient(135deg, #0077CC, #0066AA);
 }
-.btn-nextgen-primary:hover {
-  @apply shadow-blue-strong -translate-y-0.5;
+
+@utility btn-nextgen-primary-hover {
+  box-shadow: var(--shadow-blue-strong);
+  transform: translateY(-2px);
   background: linear-gradient(135deg, #0088EE, #0077CC);
 }
 
-.btn-nextgen-secondary {
+.btn-nextgen-primary:hover {
+  @apply btn-nextgen-primary-hover;
+}
+
+@utility btn-nextgen-secondary {
   @apply btn-nextgen bg-secondary text-white shadow-green;
   background: linear-gradient(135deg, #22C55E, #16A34A);
 }
 
-.btn-nextgen-outline {
+@utility btn-nextgen-outline {
   @apply btn-nextgen border-2 border-primary/20 text-primary hover:bg-primary hover:text-white hover:border-primary;
   background: transparent;
 }
 
 /* Section label */
-.section-label {
+@utility section-label {
   @apply text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-4 p-1;
 }
 
@@ -195,4 +214,4 @@ body {
   border: 2px solid var(--background);
 }
 ::-webkit-scrollbar-thumb:hover { background: #0077CC88; }
-x; }
+

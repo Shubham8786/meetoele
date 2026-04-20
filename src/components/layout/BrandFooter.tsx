@@ -1,12 +1,17 @@
+'use client'
+
 import Link from 'next/link'
-import { Zap, Phone, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { motion } from 'framer-motion'
+import { Phone, Mail, MapPin, MessageCircle, ArrowRight } from 'lucide-react'
+
+import Logo from './Logo'
 
 const footerLinks = {
   company: [
     { name: 'About Us', href: '/about' },
     { name: 'Manufacturing', href: '/manufacturing' },
     { name: 'Director Profile', href: '/director' },
-    { name: 'Admin Panel', href: '/admin' },
+    { name: 'Social Hub', href: '/social' },
     { name: 'Contact', href: '/contact' },
   ],
   services: [
@@ -25,113 +30,109 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer style={{ backgroundColor: '#060F1E', color: '#94A3B8' }} className="pt-20 pb-10 border-t border-white/5">
-      <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-16">
+    <footer className="relative pt-32 pb-12 overflow-hidden bg-background">
+      {/* Background Aurora Effect */}
+      <div className="absolute bottom-0 left-0 w-full h-[500px] pointer-events-none opacity-20">
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-primary/20 blur-[150px] rounded-full translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-10 left-10 w-[400px] h-[400px] bg-secondary/15 blur-[120px] rounded-full translate-y-1/2 -translate-x-1/4" />
+      </div>
 
-          {/* Brand — 2 cols */}
-          <div className="lg:col-span-2 space-y-5">
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-10 h-10 bg-[#0077CC] rounded-lg flex items-center justify-center shadow-md">
-                <Zap className="text-white w-5 h-5 fill-current" />
-              </div>
-              <div>
-                <span className="text-lg font-bold font-poppins text-white tracking-tight leading-none block">
-                  Meeto<span className="text-[#0077CC]">Electric</span>
-                </span>
-                <span className="text-[9px] font-semibold uppercase tracking-[0.15em] text-white/40">
-                  Solution Pvt. Ltd.
-                </span>
-              </div>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-16 mb-24">
+
+          {/* Brand & Mission — 2 cols */}
+          <div className="lg:col-span-2 space-y-8">
+            <Link href="/">
+              <Logo className="scale-110 origin-left" />
             </Link>
 
-            <p className="text-sm leading-relaxed text-white/50">
-              Powering the future with smart, energy-efficient BLDC appliances, solar products, and intelligent IoT electrical systems across India.
+            <p className="text-base leading-relaxed text-muted-foreground max-w-sm">
+              Powering the future with high-efficiency BLDC appliances and intelligent solar systems. We are dedicated to delivering sustainable innovation to Every Indian Home.
             </p>
 
-            <div className="text-xs text-white/30 space-y-1">
-              <p>CIN: U27501PN2026PTC251189</p>
+            <div className="space-y-4">
+              <div className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary/60">Registered Identity</div>
+              <p className="text-sm font-mono text-muted-foreground/60">CIN: U27501PN2026PTC251189</p>
             </div>
 
-            <div className="flex gap-3">
-              <a
-                href="https://wa.me/918055630056"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-lg bg-[#25D366]/10 border border-[#25D366]/20 flex items-center justify-center text-[#25D366] hover:bg-[#25D366]/20 transition-colors"
-              >
-                <MessageCircle size={16} />
-              </a>
-              <a
-                href="mailto:meetoelectricsolution@gmail.com"
-                className="w-9 h-9 rounded-lg bg-[#0077CC]/10 border border-[#0077CC]/20 flex items-center justify-center text-[#0077CC] hover:bg-[#0077CC]/20 transition-colors"
-              >
-                <Mail size={16} />
-              </a>
+            <div className="flex gap-4">
+              {[
+                { icon: MessageCircle, color: '#25D366', href: 'https://wa.me/918055630056' },
+                { icon: Mail, color: '#0077CC', href: 'mailto:meetoelectricsolution@gmail.com' }
+              ].map((social, i) => (
+                <motion.a
+                  key={i}
+                  href={social.href}
+                  whileHover={{ y: -4 }}
+                  className="w-11 h-11 rounded-xl border border-border flex items-center justify-center transition-all hover:border-primary/50 hover:bg-primary/5"
+                >
+                  <social.icon size={20} className="opacity-70" />
+                </motion.a>
+              ))}
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="text-white font-bold mb-5 font-poppins uppercase tracking-wider text-xs">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-white/50 hover:text-[#0077CC] transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Links Sections */}
+          {[
+            { title: 'Company', list: footerLinks.company },
+            { title: 'Products', list: footerLinks.products },
+          ].map((section) => (
+            <div key={section.title}>
+              <h4 className="font-black mb-8 font-poppins uppercase tracking-widest text-[11px] opacity-40">{section.title}</h4>
+              <ul className="space-y-4">
+                {section.list.map((link) => (
+                  <li key={link.name}>
+                    <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors flex items-center group gap-0 hover:gap-2">
+                      <ArrowRight size={12} className="opacity-0 -ml-3 group-hover:opacity-100 transition-all" />
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
 
-          {/* Services */}
+          {/* Contact Details */}
           <div>
-            <h4 className="text-white font-bold mb-5 font-poppins uppercase tracking-wider text-xs">Services</h4>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.name}>
-                  <Link href={link.href} className="text-sm text-white/50 hover:text-[#22C55E] transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="text-white font-bold mb-5 font-poppins uppercase tracking-wider text-xs">Contact</h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin className="text-[#0077CC] mt-0.5 flex-shrink-0" size={15} />
-                <span className="text-xs text-white/50 leading-relaxed">
-                  1, Nanded Balaji Nagar, Near Hanuman Mandir,<br />
+            <h4 className="font-black mb-8 font-poppins uppercase tracking-widest text-[11px] opacity-40">Get in Touch</h4>
+            <div className="space-y-6">
+              <div className="flex items-start gap-4">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                  <MapPin size={16} />
+                </div>
+                <span className="text-xs text-muted-foreground leading-relaxed">
+                  1, Nanded Balaji Nagar, Near Hanuman Mandir,
                   Taroda BK, Nanded, Maharashtra 431605
                 </span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="text-[#0077CC] flex-shrink-0" size={15} />
-                <div className="space-y-1">
-                  <a href="tel:8788090789" className="text-xs text-white/50 hover:text-[#0077CC] transition-colors block">+91 87880 90789</a>
-                  <a href="tel:8055630056" className="text-xs text-white/50 hover:text-[#0077CC] transition-colors block">+91 80556 30056</a>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                  <Phone size={16} />
                 </div>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="text-[#0077CC] flex-shrink-0" size={15} />
-                <a href="mailto:meetoelectricsolution@gmail.com" className="text-xs text-white/50 hover:text-[#0077CC] transition-colors break-all">
+                <div className="space-y-1">
+                  <a href="tel:8788090789" className="text-xs text-muted-foreground hover:text-primary transition-colors block font-mono font-bold">+91 87880 90789</a>
+                  <a href="tel:8055630056" className="text-xs text-muted-foreground hover:text-primary transition-colors block font-mono font-bold">+91 80556 30056</a>
+                </div>
+              </div>
+              <div className="flex items-center gap-4">
+                <div className="p-2 rounded-lg bg-primary/10 text-primary">
+                  <Mail size={16} />
+                </div>
+                <a href="mailto:meetoelectricsolution@gmail.com" className="text-xs text-muted-foreground hover:text-primary transition-colors break-all">
                   meetoelectricsolution@gmail.com
                 </a>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/30">
-          <p>© {new Date().getFullYear()} Meeto Electric Solution Pvt. Ltd. All Rights Reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-[#0077CC] transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-[#0077CC] transition-colors">Terms of Service</a>
+        {/* Bottom Bar */}
+        <div className="pt-10 border-t border-border flex flex-col md:flex-row items-center justify-between gap-6 text-[10px] font-bold uppercase tracking-[0.2em] opacity-40">
+          <p>© {new Date().getFullYear()} Meeto Electric Solution Pvt. Ltd.</p>
+          <div className="flex items-center gap-8">
+            <Link href="/privacy" className="hover:text-primary transition-colors">Privacy</Link>
+            <Link href="/terms" className="hover:text-primary transition-colors">Terms</Link>
+            <a href="#" className="hover:text-primary transition-colors">Made in India</a>
           </div>
         </div>
       </div>

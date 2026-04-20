@@ -4,8 +4,9 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X, Zap, Sun, Moon, Phone } from 'lucide-react'
+import { Menu, X, Sun, Moon } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import Logo from './Logo'
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -33,6 +34,7 @@ export default function Navbar() {
   useEffect(() => {
     const saved = localStorage.getItem('meeto-theme')
     if (saved === 'dark') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setDark(true)
       document.documentElement.setAttribute('data-theme', 'dark')
     }
@@ -58,22 +60,8 @@ export default function Navbar() {
       >
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <motion.div 
-              whileHover={{ rotate: 180 }}
-              transition={{ type: 'spring', stiffness: 200 }}
-              className="w-10 h-10 bg-primary rounded-2xl flex items-center justify-center shadow-lg group-hover:shadow-primary/40 transition-shadow"
-            >
-              <Zap className="text-white w-5 h-5 fill-current" />
-            </motion.div>
-            <div className="flex flex-col">
-              <span className="text-lg font-black font-poppins tracking-tighter leading-none block" style={{ color: 'var(--foreground)' }}>
-                MEETO<span className="text-primary italic">.</span>
-              </span>
-              <span className="text-[8px] font-bold uppercase tracking-[0.3em] opacity-50" style={{ color: 'var(--foreground)' }}>
-                ELECTRIC SOLUTIONS
-              </span>
-            </div>
+          <Link href="/">
+            <Logo className="scale-110 origin-left" />
           </Link>
 
           {/* Desktop Nav */}

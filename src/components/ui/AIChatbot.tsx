@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Bot, X, Send, Zap, MessageCircle, ChevronDown } from 'lucide-react'
 
@@ -9,24 +9,6 @@ type Message = {
   from: 'bot' | 'user'
   text: string
   time: string
-}
-
-const quickReplies = [
-  'Tell me about BLDC fans',
-  'How much can I save on electricity?',
-  'What is a Solar AC?',
-  'I need electrical installation',
-  'What are your AMC plans?',
-  'How to contact you?',
-]
-
-const botResponses: Record<string, string> = {
-  'tell me about bldc fans': 'Our BLDC Ceiling Fans use just 28W — that\'s up to 65% less electricity than conventional fans! They come with remote control, BEE 5-Star rating, and a maintenance-free brushless motor. Starting from ₹3,500. Would you like to enquire?',
-  'how much can i save on electricity': '🔋 BLDC technology saves up to 65% on fan electricity, 60% on coolers, and 50% on mixer grinders compared to conventional motors. A typical household can save ₹2,000–₹5,000/year just by switching to our BLDC appliances!',
-  'what is a solar ac': '☀️ A Solar AC runs on solar panels connected to a DC compressor — meaning it uses sunlight instead of grid electricity during the day. On sunny days, your AC runs at ₹0 cost! It auto-switches to grid at night. Our units are MNRE approved and start from ₹45,000.',
-  'i need electrical installation': '⚡ We offer professional electrical installation for homes, offices, and industries. Our certified engineers handle wiring, control panels, earthing, and more. We also offer Annual Maintenance Contracts (AMC). Shall I connect you with our team?',
-  'what are your amc plans': '🔧 We have 3 AMC plans:\n\n• Basic – ₹2,999/yr (2 visits, small homes)\n• Standard – ₹7,999/yr (4 visits, businesses) ⭐ Popular\n• Premium – ₹18,999/yr (12 visits, industries, 24/7 support)\n\nWould you like to know more?',
-  'how to contact you': '📞 You can reach us at:\n\n• Phone: 8788090789 / 8055630056\n• Email: meetoelectricsolution@gmail.com\n• Location: Nanded, Maharashtra\n• Or just click the WhatsApp button below!',
 }
 
 function getTime() {
@@ -42,6 +24,25 @@ const initMessages: Message[] = [
   },
 ]
 
+const botResponses: Record<string, string> = {
+  'hi': 'Hello! How can I assist you with Meeto Electric solutions today?',
+  'hello': 'Hi there! Looking for energy-efficient appliances or solar solutions?',
+  'price': 'Our pricing is very competitive! BLDC fans start from ₹2,400. For a detailed quote on solar or bulk orders, please call 8788090789.',
+  'cost': 'Our pricing is competitive. BLDC fans start around ₹2,400. Professional installation and AMC quotes are available on request.',
+  'fan': 'We offer high-performance BLDC fans with 5-star BEE ratings that save up to 65% electricity. They come with remote control and multi-year warranties.',
+  'solar': 'Meeto provides MNRE-approved solar ACs, fans, and street lights. Ideal for reducing electricity bills and eco-friendly living.',
+  'contact': 'You can reach us at 8788090789 / 8055630056 or visit our office in Chandrapur, Maharashtra.',
+  'service': 'We provide expert installation and Annual Maintenance Contracts (AMC) for residential and industrial clients.',
+  'location': 'Our head office is located in Chandrapur, Maharashtra. We serve clients across the region.',
+}
+
+const quickReplies = [
+  'BLDC Fan Prices',
+  'Solar Solutions',
+  'Contact Details',
+  'Maintenance AMC'
+]
+
 export default function AIChatbot() {
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>(initMessages)
@@ -53,15 +54,15 @@ export default function AIChatbot() {
     if (open) bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, open])
 
-  function getBotReply(text: string): string {
+  const getBotReply = useCallback((text: string): string => {
     const key = text.toLowerCase().trim()
     for (const [k, v] of Object.entries(botResponses)) {
       if (key.includes(k) || k.includes(key)) return v
     }
     return "I'm not sure about that, but our team can help! 📞 Call us at **8788090789** or **8055630056**, or email **meetoelectricsolution@gmail.com**. You can also tap the WhatsApp button for instant chat!"
-  }
+  }, [])
 
-  function sendMessage(text: string) {
+  const sendMessage = useCallback((text: string) => {
     if (!text.trim()) return
 
     const userMsg: Message = { id: Date.now(), from: 'user', text, time: getTime() }
@@ -69,12 +70,14 @@ export default function AIChatbot() {
     setInput('')
     setIsTyping(true)
 
+    const randomDelay = 900 + Math.random() * 600
+
     setTimeout(() => {
       const botMsg: Message = { id: Date.now() + 1, from: 'bot', text: getBotReply(text), time: getTime() }
       setMessages((m) => [...m, botMsg])
       setIsTyping(false)
-    }, 900 + Math.random() * 600)
-  }
+    }, randomDelay)
+  }, [getBotReply])
 
   return (
     <>
