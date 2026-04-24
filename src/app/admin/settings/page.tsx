@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { Settings, Shield, Bell, User } from 'lucide-react'
+import { Settings, Shield, Bell } from 'lucide-react'
 
 export default function SettingsPage() {
   return (

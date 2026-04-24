@@ -7,13 +7,25 @@ import { collection, getDocs, query, orderBy, limit } from 'firebase/firestore'
 import { 
   Users, 
   ArrowUpRight, 
-  ArrowDownRight, 
   Zap, 
   Calendar,
   Clock,
   ArrowRight
 } from 'lucide-react'
 import Link from 'next/link'
+import { cn } from '@/lib/utils'
+
+interface Enquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  createdAt: {
+    seconds: number;
+    nanoseconds: number;
+  };
+}
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({
@@ -21,7 +33,7 @@ export default function AdminDashboard() {
     newToday: 0,
     conversion: 12.5,
   })
-  const [recentLeads, setRecentLeads] = useState<any[]>([])
+  const [recentLeads, setRecentLeads] = useState<Enquiry[]>([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -41,7 +53,7 @@ export default function AdminDashboard() {
         const leads = snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data()
-        }))
+        } as Enquiry))
         setRecentLeads(leads)
       } catch (err) {
         console.error('Error fetching admin stats:', err)
@@ -179,7 +191,17 @@ export default function AdminDashboard() {
   )
 }
 
-function StatCard({ title, value, trend, up, icon: Icon, color, delay }: any) {
+interface StatCardProps {
+  title: string;
+  value: string | number;
+  trend: string;
+  up: boolean;
+  icon: React.ElementType;
+  color: string;
+  delay: number;
+}
+
+function StatCard({ title, value, trend, up, icon: Icon, color, delay }: StatCardProps) {
   return (
     <motion.div 
       initial={{ opacity: 0, y: 20 }}
@@ -210,7 +232,13 @@ function StatCard({ title, value, trend, up, icon: Icon, color, delay }: any) {
   )
 }
 
-function QuickAction({ name, icon: Icon, color }: any) {
+interface QuickActionProps {
+    name: string;
+    icon: React.ElementType;
+    color: string;
+}
+
+function QuickAction({ name, icon: Icon, color }: QuickActionProps) {
     return (
         <button className="glass-card p-5 border-white/5 flex items-center gap-4 hover:bg-white/5 transition-all text-left w-full group">
             <div className="w-10 h-10 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform" style={{ background: `${color}15`, color }}>
@@ -221,4 +249,3 @@ function QuickAction({ name, icon: Icon, color }: any) {
     )
 }
 
-import { cn } from '@/lib/utils'

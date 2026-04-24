@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import AdminSidebar from '@/components/admin/AdminSidebar'
 import AdminHeader from '@/components/admin/AdminHeader'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -11,19 +11,14 @@ export default function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  const [isAuthorized, setIsAuthorized] = useState<boolean | null>(null)
+  const [isAuthorized, setIsAuthorized] = useState<boolean | null>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('meeto_admin_auth') === 'true'
+    }
+    return null
+  })
   const [passkey, setPasskey] = useState('')
   const [error, setError] = useState(false)
-
-  useEffect(() => {
-    // Check if previously authorized
-    const auth = localStorage.getItem('meeto_admin_auth')
-    if (auth === 'true') {
-      setIsAuthorized(true)
-    } else {
-      setIsAuthorized(false)
-    }
-  }, [])
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault()

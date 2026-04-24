@@ -6,8 +6,20 @@ import { collection, getDocs, query, orderBy, deleteDoc, doc } from 'firebase/fi
 import EnquiryTable from '@/components/admin/EnquiryTable'
 import { Inbox, RefreshCw, Search, Filter } from 'lucide-react'
 
+interface Enquiry {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+  createdAt: {
+    seconds: number;
+    nanoseconds: number;
+  };
+}
+
 export default function EnquiriesPage() {
-  const [leads, setLeads] = useState<any[]>([])
+  const [leads, setLeads] = useState<Enquiry[]>([])
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
 
@@ -19,7 +31,7 @@ export default function EnquiriesPage() {
       const data = snapshot.docs.map(doc => ({
         id: doc.id,
         ...doc.data()
-      }))
+      } as Enquiry))
       setLeads(data)
     } catch (err) {
       console.error('Error fetching leads:', err)

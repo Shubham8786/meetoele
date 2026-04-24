@@ -1,7 +1,7 @@
 'use client'
 
 import React from 'react'
-import { BarChart3, TrendingUp, ArrowUpRight } from 'lucide-react'
+import { BarChart3, TrendingUp } from 'lucide-react'
 
 export default function AnalyticsPage() {
   return (

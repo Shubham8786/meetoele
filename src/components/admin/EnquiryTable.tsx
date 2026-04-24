@@ -3,7 +3,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
-  MoreHorizontal, 
   Mail, 
   Phone, 
   Copy, 
@@ -11,7 +10,9 @@ import {
   Trash2, 
   Eye,
   ExternalLink,
-  MessageSquare
+  MessageSquare,
+  Users,
+  Calendar
 } from 'lucide-react'
 import { format } from 'date-fns'
 
@@ -21,7 +22,10 @@ interface Lead {
   email: string
   phone: string
   message: string
-  createdAt: any
+  createdAt: {
+    seconds: number;
+    nanoseconds: number;
+  }
 }
 
 interface EnquiryTableProps {
@@ -31,12 +35,10 @@ interface EnquiryTableProps {
 
 export default function EnquiryTable({ leads, onDelete }: EnquiryTableProps) {
   const [selectedLead, setSelectedLead] = useState<Lead | null>(null)
-  const [copiedId, setCopiedId] = useState<string | null>(null)
 
-  const copyToClipboard = (text: string, id: string) => {
+
+  const copyToClipboard = (text: string) => {
     navigator.clipboard.writeText(text)
-    setCopiedId(id)
-    setTimeout(() => setCopiedId(null), 2000)
   }
 
   return (
@@ -77,10 +79,10 @@ export default function EnquiryTable({ leads, onDelete }: EnquiryTableProps) {
                     <div className="flex flex-col">
                       <span className="text-sm font-black tracking-tight text-foreground">{lead.name}</span>
                       <div className="flex items-center gap-3 mt-1 text-[11px] text-muted-foreground font-medium">
-                         <span className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onClick={() => copyToClipboard(lead.email, lead.id + 'e')}>
+                         <span className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onClick={() => copyToClipboard(lead.email)}>
                             <Mail size={12} /> {lead.email}
                          </span>
-                         <span className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onClick={() => copyToClipboard(lead.phone, lead.id + 'p')}>
+                         <span className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer" onClick={() => copyToClipboard(lead.phone)}>
                             <Phone size={12} /> {lead.phone}
                          </span>
                       </div>
@@ -158,8 +160,8 @@ export default function EnquiryTable({ leads, onDelete }: EnquiryTableProps) {
               <div className="grid grid-cols-2 gap-8 mb-10">
                   <InfoItem label="Full Name" value={selectedLead.name} icon={Users} />
                   <InfoItem label="Date Received" value={selectedLead.createdAt?.seconds ? format(new Date(selectedLead.createdAt.seconds * 1000), 'PPP p') : 'Just now'} icon={Calendar} />
-                  <InfoItem label="Email Address" value={selectedLead.email} icon={Mail} action={() => copyToClipboard(selectedLead.email, 'mdl_e')} />
-                  <InfoItem label="Phone Number" value={selectedLead.phone} icon={Phone} action={() => copyToClipboard(selectedLead.phone, 'mdl_p')} />
+                  <InfoItem label="Email Address" value={selectedLead.email} icon={Mail} action={() => copyToClipboard(selectedLead.email)} />
+                  <InfoItem label="Phone Number" value={selectedLead.phone} icon={Phone} action={() => copyToClipboard(selectedLead.phone)} />
               </div>
 
               {/* Message Box */}
@@ -195,7 +197,14 @@ export default function EnquiryTable({ leads, onDelete }: EnquiryTableProps) {
   )
 }
 
-function InfoItem({ label, value, icon: Icon, action }: any) {
+interface InfoItemProps {
+    label: string;
+    value: string;
+    icon: React.ElementType;
+    action?: () => void;
+}
+
+function InfoItem({ label, value, icon: Icon, action }: InfoItemProps) {
     return (
         <div className="space-y-1.5">
             <label className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
@@ -213,5 +222,3 @@ function InfoItem({ label, value, icon: Icon, action }: any) {
     )
 }
 
-import { cn } from '@/lib/utils'
-import { Users, Calendar } from 'lucide-react'
